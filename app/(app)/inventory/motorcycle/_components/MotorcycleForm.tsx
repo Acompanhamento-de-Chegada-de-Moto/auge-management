@@ -27,7 +27,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import type { ApiResponse } from "@/lib/types";
+import type { ActionResult } from "@/lib/types";
 import {
   type CreateMotorcycleType,
   createMotorcycleSchema,
@@ -36,7 +36,7 @@ import {
 interface MotorcycleFormProps {
   mode: "create" | "edit";
   initialValues?: Partial<CreateMotorcycleType>;
-  action: (values: CreateMotorcycleType) => Promise<ApiResponse>;
+  action: (values: CreateMotorcycleType) => Promise<ActionResult>;
 }
 
 export function MotorcycleForm({

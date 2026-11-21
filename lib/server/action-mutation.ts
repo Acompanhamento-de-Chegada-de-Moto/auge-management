@@ -1,9 +1,9 @@
 import "server-only";
 
 import { headers } from "next/headers";
-import { checkMutationRateLimit } from "@/lib/api/auth";
+import { checkMutationRateLimit } from "@/lib/server/rate-limit";
 import { auth } from "@/lib/auth";
-import type { ApiResponse } from "@/lib/types";
+import type { ActionResult } from "@/lib/types";
 import type { MutationActor, MutationResult } from "./mutation-result";
 
 export async function runActionMutation(options: {
@@ -13,7 +13,7 @@ export async function runActionMutation(options: {
   import?: boolean;
   input?: unknown;
   execute: (actor: MutationActor) => Promise<MutationResult>;
-}): Promise<ApiResponse & { data?: unknown }> {
+}): Promise<ActionResult & { data?: unknown }> {
   try {
     const session = await auth.api.getSession({ headers: await headers() });
     if (!session) return { status: "error", message: "Não autenticado." };
@@ -39,7 +39,6 @@ export async function runActionMutation(options: {
       };
     const result = await options.execute({
       user: session.user,
-      transport: "action",
     });
     return {
       status: result.statusCode < 400 ? "success" : "error",

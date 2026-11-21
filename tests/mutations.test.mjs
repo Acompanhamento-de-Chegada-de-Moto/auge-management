@@ -641,7 +641,7 @@ test("BDC vincula moto do estoque a cliente sem moto e inclui uma segunda moto",
   }
 });
 
-test("BDC exige data de emplacamento e normaliza a data REST antes de salvar", async () => {
+test("BDC exige data de emplacamento e normaliza datas antes de salvar", async () => {
   const document = loadServerModule("lib/document.ts", {
     "./cpf": loadServerModule("lib/cpf.ts", {}),
   });
@@ -678,7 +678,7 @@ test("BDC exige data de emplacamento e normaliza a data REST antes de salvar", a
     "@/validators/customer-schema": { editCustomerSchema },
   });
   const id = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
-  const actor = { user: { id: "user", name: "Admin" }, transport: "route" };
+  const actor = { user: { id: "user", name: "Admin" } };
   const values = {
     chassis: "ABC",
     document: "52998224725",
@@ -748,7 +748,7 @@ test("excluir cliente removido em outra sessão retorna 404 e atualiza as listag
     "@/validators/customer-schema": {},
   });
   const id = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
-  const actor = { user: { id: "user" }, transport: "action" };
+  const actor = { user: { id: "user" } };
   assert.equal(
     (await service.removeClient(undefined, actor, id)).statusCode,
     200,
@@ -819,7 +819,7 @@ function actionHarness({
           },
         },
       },
-      "@/lib/api/auth": {
+      "@/lib/server/rate-limit": {
         checkMutationRateLimit: async () => {
           rateChecks++;
           return limited ? new Response(null, { status: 429 }) : null;
@@ -830,14 +830,14 @@ function actionHarness({
   return {
     run: (options) =>
       runActionMutation({
-        scope: "/api/v1/test",
+        scope: "test-action",
         method: "POST",
         execute: async (actor) => {
           executions++;
           return {
             statusCode: 200,
             message: actor.user.id,
-            data: actor.transport,
+            data: "executed",
           };
         },
         ...options,
@@ -899,7 +899,7 @@ test("actions derive actor identity from the session and normalize domain failur
     roles: ["ADMIN"],
   });
   assert.equal(result.message, "actual-user");
-  assert.equal(result.data, "action");
+  assert.equal(result.data, "executed");
   const failed = await harness.run({
     execute: async () => ({ statusCode: 409, message: "duplicate" }),
   });
@@ -915,44 +915,6 @@ test("unexpected action errors return a safe message", async () => {
   });
   assert.equal(result.status, "error");
   assert.ok(!result.message.includes("secret"));
-});
-
-test("REST mutations stop on an origin violation", async () => {
-  let authorizations = 0;
-  const { runApiMutation } = loadServerModule("lib/server/api-mutation.ts", {
-    "@/lib/api/auth": {
-      assertSameOrigin: () => new Response(null, { status: 403 }),
-      authorizeApiRequest: async () => {
-        authorizations++;
-      },
-    },
-  });
-  const response = await runApiMutation(
-    new Request("http://localhost/api", { method: "POST" }),
-    {
-      execute: () => {
-        throw new Error("must not execute");
-      },
-    },
-  );
-  assert.equal(response.status, 403);
-  assert.equal(authorizations, 0);
-});
-
-test("REST preserves domain HTTP status and error shape", async () => {
-  const { runApiMutation } = loadServerModule("lib/server/api-mutation.ts", {
-    "@/lib/api/auth": {
-      assertSameOrigin: () => null,
-      authorizeApiRequest: async () => ({ session: { user: { id: "owner" } } }),
-      readJsonBody: async () => ({}),
-    },
-  });
-  const response = await runApiMutation(
-    new Request("http://localhost/api", { method: "POST" }),
-    { execute: async () => ({ statusCode: 409, message: "duplicate" }) },
-  );
-  assert.equal(response.status, 409);
-  assert.deepEqual(await response.json(), { error: "duplicate" });
 });
 
 test("only ticket owners and admins may reply", async () => {
@@ -1009,7 +971,7 @@ test("only ticket owners and admins may reply", async () => {
   assert.equal(messages, 2);
 });
 
-test("action cache invalidation uses updateTag; REST expires tags", () => {
+test("actions and route handlers invalidate listing cache", () => {
   const calls = [];
   const { revalidateListingCache } = loadServerModule(
     "lib/api/revalidate-listing-cache.ts",

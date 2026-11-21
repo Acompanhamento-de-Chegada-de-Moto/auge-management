@@ -1,7 +1,7 @@
 "use server";
 
 import { cookies, headers } from "next/headers";
-import { checkMutationRateLimit } from "@/lib/api/auth";
+import { checkMutationRateLimit } from "@/lib/server/rate-limit";
 import { withArrivalStatus } from "@/lib/arrival";
 import { getCheckInAccess } from "@/lib/check-in/access";
 import {

@@ -12,7 +12,7 @@ export function isLegacyDocument(value: string): boolean {
   return /^TEMP-[A-Z0-9]{1,40}$/.test(value);
 }
 
-/** Keep existing REST clients that still send `cpf` working during rollout. */
+/** Aceita o nome legado do campo enviado por integrações já existentes. */
 export function withDocumentAlias(value: unknown): unknown {
   if (!value || typeof value !== "object" || Array.isArray(value)) return value;
   const input = value as Record<string, unknown>;

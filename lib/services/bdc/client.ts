@@ -89,7 +89,7 @@ export async function updateClient(
     );
 
     if (error) return mutationError(error, 409);
-    revalidateMotorcyclePages(actor.transport);
+    revalidateMotorcyclePages();
     return mutationSuccess({
       message: "Cadastro do cliente atualizado com sucesso.",
     });
@@ -110,13 +110,13 @@ export async function removeClient(
   try {
     const result = await deleteClient(clientId);
     if (!result.count) {
-      revalidateMotorcyclePages(actor.transport);
+      revalidateMotorcyclePages();
       return mutationError(
         "Cliente não encontrado. Ele pode ter sido excluído em outra sessão.",
         404,
       );
     }
-    revalidateMotorcyclePages(actor.transport);
+    revalidateMotorcyclePages();
     return mutationSuccess({
       message: "Cliente deletado com sucesso do sistema.",
     });

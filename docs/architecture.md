@@ -11,7 +11,7 @@ Antes da mudança:
 
 - As páginas já consultavam Prisma através da DAL, sem HTTP interno.
 - Cada Route Handler repetia autenticação, parsing, validação, tratamento de
-  erros e invalidação de cache. A interface usava REST para todas as mutações.
+  erros e invalidação de cache. A interface agora usa Server Actions para mutações.
 - Filtros e contadores usavam `unstable_cache`; Cache Components estava desativado.
 - BDC lia `searchParams` antes de seu `Suspense`, atrasando a exibição do cabeçalho.
 - As tabelas de BDC e estoque também controlavam URL e transições.
@@ -25,7 +25,6 @@ Antes da mudança:
 
 ```text
 Interface → Server Action → adaptador seguro → serviço → DAL → Prisma
-REST      → Route Handler → adaptador seguro → mesmo serviço → DAL → Prisma
 Página    → fachada de consulta com guard → DAL → DTO → container → tabela
 ```
 
@@ -35,18 +34,18 @@ pequenas que especificam o método, o escopo de rate limit e o papel necessário
 e limites e devolve resultados serializáveis. IDs e dados recebidos continuam
 sendo considerados não confiáveis e são validados nos serviços.
 
-`lib/services` compartilha a orquestração e a validação Zod entre Actions e REST.
+`lib/services` mantém a orquestração e a validação Zod das mutações chamadas pelas Actions.
 As transações, verificações de duplicata e regras de vínculo existentes continuam
 na DAL. A autorização de respostas a tickets usa a identidade da sessão e o dono
 registrado no banco. Nenhum `userId` recebido do cliente substitui essa identidade.
 
 A DAL mantém a responsabilidade de persistência e usa `server-only`. As fachadas
 em `app/data` verificam acesso antes de consultar os registros. Autenticação de
-página não substitui a autorização de uma Action ou de um endpoint REST.
+página não substitui a autorização de uma Action.
 
-REST continua disponível, com os códigos HTTP e formatos de resposta existentes.
-Better Auth, upload multipart de avatar e consulta interativa de chassi continuam
-usando Route Handlers. Consultas de listagem permanecem em Server Components,
+As mutações da interface e a consulta interativa de chassi usam Server Actions.
+Better Auth, upload multipart de avatar e cron continuam usando Route Handlers.
+Consultas de listagem permanecem em Server Components,
 controladas por parâmetros de URL.
 
 ## Cache e renderização
@@ -69,8 +68,7 @@ listagens com CPF e tickets individuais continuam sendo consultados por requisi�
 Não coloque `headers()` ou `cookies()` dentro de uma função de cache compartilhado.
 
 Mutações via Action usam `updateTag` para expirar imediatamente os dados que a
-próxima renderização lerá. REST usa `revalidateTag(tag, { expire: 0 })`. Ambos
-revalidam caminhos afetados. Criação de cliente também revalida o acompanhamento
+próxima renderização lerá e revalidam caminhos afetados. Criação de cliente também revalida o acompanhamento
 público, inclusive quando vincula uma motocicleta já existente.
 
 ## Padrões da interface
@@ -83,7 +81,7 @@ público, inclusive quando vincula uma motocicleta já existente.
 - **Controles compartilhados**: `FilterViews` e `ListPagination` padronizam seleção,
   estados desabilitados e navegação acessível com daisyUI e HTML nativo.
 - **Inversão de dependência na UI**: `ConfirmDeleteDialog` recebe uma função de
-  exclusão; não conhece endpoints REST nem qual entidade está sendo excluída.
+  exclusão; não conhece endpoints nem qual entidade está sendo excluída.
 - **Formulários**: suporte e edição de usuário usam react-hook-form com os mesmos
   schemas Zod do servidor, além dos formulários existentes de BDC e estoque.
 - **Recuperação de erro**: o segmento autenticado oferece uma fronteira `error.tsx`
@@ -96,7 +94,7 @@ e helpers, e o layout pass-through de equipe junto desses módulos. Foram
 removidas as dependências diretas `@better-fetch/fetch`, `@teispace/next-themes`,
 `bcryptjs` e `@types/bcryptjs`. A revisão considerou imports, reexports,
 imports dinâmicos, entradas do App Router, seed, configurações e testes.
-Os Route Handlers continuam disponíveis como entradas de compatibilidade.
+Os Route Handlers permanecem apenas para Better Auth, upload multipart e cron.
 
 `pnpm test` executa testes dos adaptadores reais, compilados em memória com
 dependências injetadas. Os testes não acessam o banco. Cobrem sessão, papel,

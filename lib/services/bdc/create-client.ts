@@ -53,7 +53,7 @@ export async function createClient(
       `${actor.user.name} (${actor.user.id})`,
     );
 
-    revalidateMotorcyclePages(actor.transport);
+    revalidateMotorcyclePages();
     return mutationSuccess(
       { message: "Cliente cadastrado com sucesso." },
       { status: 201 },

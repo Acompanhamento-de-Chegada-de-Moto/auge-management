@@ -13,8 +13,8 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { searchMotorcycleByChassisAction } from "@/app/(app)/bdc/_actions/clients";
 import { cn } from "@/lib/utils";
-import { searchMotorcycleByChassis } from "@/lib/api/client";
 import type { CustomerFormData } from "@/validators/customer-schema";
 import { SectionHeader } from "../../_components/section-header";
 import type { MotorcycleLookupResult } from "./types";
@@ -96,9 +96,7 @@ export function MotorcycleSection({
 
     try {
       const motorcycle =
-        await searchMotorcycleByChassis<MotorcycleLookupResult>(
-          normalizedChassis,
-        );
+        await searchMotorcycleByChassisAction(normalizedChassis);
 
       setHasSearched(true);
       setMotorcycleFound(Boolean(motorcycle));

@@ -51,7 +51,7 @@ test("login com PIN persiste sessão e cookie por 30 dias", async () => {
         },
       }),
     },
-    "@/lib/api/auth": { checkMutationRateLimit: async () => null },
+    "@/lib/server/rate-limit": { checkMutationRateLimit: async () => null },
     "@/lib/arrival": arrival,
     "@/lib/check-in/access": {},
     "@/lib/check-in/credentials": {
@@ -227,7 +227,7 @@ test("excluir operador exige ADMIN, valida UUID e trata cadastro inexistente", a
         },
       },
     },
-    "@/lib/api/auth": { checkMutationRateLimit: async () => null },
+    "@/lib/server/rate-limit": { checkMutationRateLimit: async () => null },
   });
   const actions = load("app/(app)/squad/check-in/_actions/operators.ts", {
     "next/cache": { revalidatePath() {} },
@@ -478,7 +478,7 @@ test("cron exclui motos recebidas e usa a previsão vencida", async () => {
 test("ações públicas exigem sessão antes de consultar ou confirmar", async () => {
   const api = load("app/(public)/check-in/_actions/check-in.ts", {
     "next/headers": {},
-    "@/lib/api/auth": {},
+    "@/lib/server/rate-limit": {},
     "@/lib/arrival": arrival,
     "@/lib/check-in/credentials": credentials,
     "@/lib/check-in/revalidate": {},
@@ -540,7 +540,7 @@ test("PIN inválido registra falha e jamais emite cookie ou sessão", async () =
   let failures = 0;
   const api = load("app/(public)/check-in/_actions/check-in.ts", {
     "next/headers": { headers: async () => new Headers() },
-    "@/lib/api/auth": { checkMutationRateLimit: async () => null },
+    "@/lib/server/rate-limit": { checkMutationRateLimit: async () => null },
     "@/lib/arrival": arrival,
     "@/lib/check-in/credentials": { verifyPin: async () => false },
     "@/lib/check-in/revalidate": {},
@@ -571,7 +571,9 @@ test("PIN inválido registra falha e jamais emite cookie ou sessão", async () =
 test("bloqueio de tentativas interrompe login antes da verificação do PIN", async () => {
   const api = load("app/(public)/check-in/_actions/check-in.ts", {
     "next/headers": { headers: async () => new Headers() },
-    "@/lib/api/auth": { checkMutationRateLimit: async () => ({ status: 429 }) },
+    "@/lib/server/rate-limit": {
+      checkMutationRateLimit: async () => ({ status: 429 }),
+    },
     "@/lib/arrival": arrival,
     "@/lib/check-in/credentials": {},
     "@/lib/check-in/revalidate": {},

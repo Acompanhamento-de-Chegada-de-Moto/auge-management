@@ -28,7 +28,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { searchMotorcycleByChassis } from "@/lib/api/client";
+import { searchMotorcycleByChassisAction } from "@/app/(app)/bdc/_actions/clients";
 import type { getClientById } from "@/lib/data/client";
 import { formatDocument } from "@/lib/document";
 import { cn } from "@/lib/utils";
@@ -101,11 +101,7 @@ export function EditClientForm({
     setSearchError(null);
 
     try {
-      const motorcycle = await searchMotorcycleByChassis<{
-        model: string;
-        forecastArrival: string | null;
-        forecastArrivalStatus: string | null;
-      }>(chassisValue);
+      const motorcycle = await searchMotorcycleByChassisAction(chassisValue);
       setHasSearched(true);
 
       if (motorcycle) {

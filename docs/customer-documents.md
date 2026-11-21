@@ -27,5 +27,5 @@ Um `TEMP-...` já existente pode permanecer inalterado na edição ou ser substi
 por CPF/CNPJ válido. Não pode ser criado pelo formulário nem transferido para
 outro cliente. Esse código permanece armazenado com seu hífen original.
 
-REST continua aceitando o campo legado `cpf` nas mutações e importações quando
+As mutações e importações continuam aceitando o campo legado `cpf` quando
 `document` não for informado. O modelo e as consultas usam `document`.

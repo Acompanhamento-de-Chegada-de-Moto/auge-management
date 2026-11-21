@@ -11,7 +11,7 @@ import {
 export async function createMotorcycleAction(input: unknown) {
   return runActionMutation({
     input,
-    scope: "/api/v1/inventory/motorcycles",
+    scope: "inventory-motorcycles",
     method: "POST",
     execute: (actor) => createInventoryMotorcycle(input, actor),
   });
@@ -20,7 +20,7 @@ export async function createMotorcycleAction(input: unknown) {
 export async function updateMotorcycleAction(id: string, input: unknown) {
   return runActionMutation({
     input,
-    scope: "/api/v1/inventory/motorcycles/:id",
+    scope: "inventory-motorcycle",
     method: "PUT",
     execute: (actor) => updateInventoryMotorcycle(input, actor, id),
   });
@@ -29,7 +29,7 @@ export async function updateMotorcycleAction(id: string, input: unknown) {
 export async function deleteMotorcycleAction(id: string) {
   return runActionMutation({
     input: id,
-    scope: "/api/v1/inventory/motorcycles/:id",
+    scope: "inventory-motorcycle",
     method: "DELETE",
     execute: (actor) => removeInventoryMotorcycle(undefined, actor, id),
   });

@@ -50,9 +50,9 @@ app/
     bdc/
       _components/          # Tabelas, formulários e diálogos do BDC
       page.tsx              # Server Component consulta a DAL para renderização inicial
-      _actions/              # Server Actions de mutações; serviços compartilhados com REST
+      _actions/              # Server Actions de mutações
       client/
-        new/                # page.tsx + formulário; POST /api/v1/bdc/clients
+        new/                # page.tsx + formulário; createClientAction
         [clientId]/edit/    # page.tsx + _components/EditClientForm.tsx
         [clientId]/delete/  # page.tsx + confirmação
     dashboard/
@@ -86,7 +86,6 @@ app/
   api/
     auth/[...all]/          # Better Auth API routes
     upload/avatar/          # Upload administrativo
-    v1/                     # Route Handlers REST internos, com sessão e validação por endpoint
   data/                     # Guards + DAL de rotas
     admin/                  # require-admin, require-manager, admin-get-users, admin-get-tickets
     public/                 # public-get-client-by-cpf, public-get-motorcycle
@@ -160,23 +159,22 @@ prisma.config.ts            # Config do Prisma 7 (datasource + migrations.seed)
 
 ## Arquitetura — Server Actions + serviços + DAL
 
-As mutações da interface usam Server Actions co-localizadas em `app/(app)/<módulo>/_actions/`. O pedido de refatoração de 2026-10-10 substitui a arquitetura anterior que exigia REST para todas as interações. Os endpoints REST continuam disponíveis como adaptadores dos mesmos serviços. Consultas iniciadas no cliente (busca de chassi), Better Auth e upload de arquivos usam Route Handlers.
+As mutações da interface e a busca interativa de chassi usam Server Actions co-localizadas em `app/(app)/<módulo>/_actions/`. Better Auth, upload de arquivos e cron usam Route Handlers próprios.
 
 ```
 Client Component → Server Action → runActionMutation → serviço → DAL → Prisma
-Cliente REST → Route Handler → runApiMutation → mesmo serviço → DAL → Prisma
 Server Component → app/data (guard + consultas) → DAL
 ```
 
 - `lib/server/`: adaptadores de autenticação, autorização, rate limit e resultado serializável.
 - `lib/services/`: validação Zod, orquestração das mutações e invalidação de cache. Nunca importar esses módulos no cliente.
 - `lib/data/`: consultas e transações Prisma protegidas com `server-only`; não resolve sessão.
-- Cada Action e Route Handler exige sessão e papel por operação. Respostas a tickets também validam o dono. O proxy e o layout não substituem essas verificações.
-- Server Actions usam a proteção de origem do Next.js. REST mantém validação explícita de mesma origem.
-- Rate limits de Actions e REST compartilham os mesmos buckets PostgreSQL por usuário, método e escopo. Importações mantêm o limite de 3 em 10 minutos.
+- Cada Action exige sessão e papel por operação. Respostas a tickets também validam o dono. O proxy e o layout não substituem essas verificações.
+- Server Actions usam a proteção de origem do Next.js.
+- Rate limits usam buckets PostgreSQL por usuário, método e escopo. Importações mantêm o limite de 3 em 10 minutos.
 - Payloads comuns: 64 KiB; importações: 5 MiB e até 10.000 linhas. O limite global de Actions é 5 MiB, com limites menores por operação.
 - `cacheComponents: true`: filtros e contadores usam `use cache`, `cacheLife` e `cacheTag`. Sessões e registros pessoais não usam cache compartilhado.
-- Actions invalidam tags com `updateTag`; REST usa `revalidateTag(tag, { expire: 0 })`. Serviços também revalidam os caminhos afetados.
+- Actions invalidam tags com `updateTag`. Serviços também revalidam os caminhos afetados.
 - `headers()`, `cookies()`, parâmetros de URL e consultas sem cache ficam abaixo de `Suspense`. Guards ficam fora de funções persistentes de cache.
 - UI: `Page`/`PageHeader` por composição; `FilterViews` e `ListPagination` compartilhados; containers de listagem controlam URL/transição, tabelas recebem dados e callbacks.
 - Não usa TanStack React Query.
@@ -295,7 +293,7 @@ Colunas: Cliente | CPF | Vendedor | Cidade | Modelo | Chassi | Data Faturamento 
 
 ### Importação de Planilha (`/bdc` — botão "Importar Planilha")
 - **Componente**: `components/bdc/spreadsheet-upload-dialog.tsx`
-- **API Route Handler**: `POST /api/v1/bdc/import` recebe as linhas já parseadas no client-side
+- **Server Action**: `importClientsAction` recebe as linhas já parseadas no client-side
 - **Formatos aceitos**: `.xlsx`, `.xls`, `.ods`, `.csv`
 - **Colunas da planilha**:
   | Coluna | Mapeamento |
@@ -541,7 +539,7 @@ O seed (`prisma/seed.ts`) reusa `createUser` de `lib/data/user.ts` (via `auth.ap
 9. **Formate com Biome** antes de commits.
 10. **Chassi editável**: no Estoque, o chassi pode ser alterado na edição. Sempre verificar duplicata no banco.
 11. **Importação de planilha**: usar `xlsx` (SheetJS) para parse no client-side. Colunas obrigatórias: CLIENTE, CHASSI, VENDEDOR. Campo "MOTO CHEGOU" = "SIM" → `forecastDate = hoje`.
-12. **TanStack React Query não é usado** — nunca importe `@tanstack/react-query`. Mutações da interface usam Server Actions; consultas interativas e uploads usam Route Handlers. Preserve validação, permissões e rate limits em cada entrada.
+12. **TanStack React Query não é usado** — nunca importe `@tanstack/react-query`. Mutações e consultas interativas da interface usam Server Actions; uploads multipart usam Route Handlers. Preserve validação, permissões e rate limits em cada entrada.
 13. **Páginas de listagem (BDC/Estoque)**: Server Components leem os parâmetros de URL e consultam a DAL diretamente. Filtros e página são controlados por URL, não por estado local.
 14. **Tabelas (BDCTable/MotorcycleTable)**: puramente apresentação. Props: dados, opções de filtro, filtros ativos, totalRows, page, totalPages, e callbacks (`onFilterChange`, `onPageChange`, etc.). Sem fetch, sem `useMemo` para filtro, sem estado de paginação.
 15. **Client indexes**: `Client` tem `@@index([sellerName])`, `@@index([city])`, `@@index([createdAt])` para performance dos filtros server-side.
@@ -560,7 +558,7 @@ O seed (`prisma/seed.ts`) reusa `createUser` de `lib/data/user.ts` (via `auth.ap
 - [x] Substituir TanStack React Query por Server Components + router.refresh()
 - [x] Server-side pagination com URL params (BDC 20/página, Estoque 50/página)
 - [x] Filtros server-side com índices no banco
-- [x] Migrar operações interativas para Route Handlers `/api/v1` com autenticação por endpoint
+- [x] Migrar operações interativas para Server Actions e remover os adaptadores `/api/v1`
 - [x] Rate limiting compartilhado em PostgreSQL para Better Auth e Route Handlers
 - [ ] Upload de documentos no formulário
 - [ ] Toast/notificação após salvar (em vez de redirect silencioso)
@@ -569,4 +567,4 @@ O seed (`prisma/seed.ts`) reusa `createUser` de `lib/data/user.ts` (via `auth.ap
 
 ---
 
-*Última atualização: 2026-10-10 — Server Actions, serviços compartilhados, Cache Components e UI por composição. Histórico: 2026-10-09 — operações interativas migradas para Route Handlers `/api/v1`; proxy atua como redirecionamento antecipado, layouts e endpoints verificam sessão; configurados cabeçalhos básicos de segurança e rate limits em PostgreSQL.*
+*Última atualização: 2026-11-21 — mutações e busca de chassi via Server Actions; removidos os adaptadores REST `/api/v1`. Better Auth, uploads e cron seguem como Route Handlers.*
