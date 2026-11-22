@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { toast } from "sonner";
-import type { ApiResponse } from "@/lib/types";
+import type { ActionResult } from "@/lib/types";
 import { ACCEPTED_SPREADSHEET_TYPES } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,7 +22,7 @@ type SpreadsheetImportDialogProps<Row> = {
   description: string;
   emptyRowsMessage: string;
   parseFile: (file: File) => Promise<Row[]>;
-  importRows: (rows: Row[]) => Promise<ApiResponse>;
+  importRows: (rows: Row[]) => Promise<ActionResult>;
 };
 
 export function SpreadsheetImportDialog<Row>({
