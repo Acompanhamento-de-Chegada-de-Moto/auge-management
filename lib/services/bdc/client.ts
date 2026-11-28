@@ -3,6 +3,7 @@ import { z } from "zod";
 import { mapArrivalStatus, mapRegistrationStatus } from "@/lib/bdc-status";
 import { deleteClient, updateBDCClient } from "@/lib/data/client";
 import { withDocumentAlias } from "@/lib/document";
+import { captureMutationError } from "@/lib/server/capture-mutation-error";
 import {
   type MutationActor,
   type MutationResult,
@@ -95,6 +96,11 @@ export async function updateClient(
     });
   } catch (error) {
     console.error("[service/bdc/clients/:clientId] Falha ao atualizar:", error);
+    captureMutationError(error, {
+      service: "bdc.client.update",
+      actor,
+      extra: { clientId },
+    });
     return mutationError("Erro interno ao atualizar os dados do cliente.", 500);
   }
 }
@@ -122,6 +128,11 @@ export async function removeClient(
     });
   } catch (error) {
     console.error("[service/bdc/clients/:clientId] Falha ao excluir:", error);
+    captureMutationError(error, {
+      service: "bdc.client.delete",
+      actor,
+      extra: { clientId },
+    });
     return mutationError("Erro interno ao excluir o cliente.", 500);
   }
 }

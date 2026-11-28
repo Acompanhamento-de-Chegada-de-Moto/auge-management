@@ -2,6 +2,7 @@ import "server-only";
 import { mapArrivalStatus, mapRegistrationStatus } from "@/lib/bdc-status";
 import { createBDCClient } from "@/lib/data/client";
 import { withDocumentAlias } from "@/lib/document";
+import { captureMutationError } from "@/lib/server/capture-mutation-error";
 import {
   type MutationActor,
   type MutationResult,
@@ -66,6 +67,7 @@ export async function createClient(
       return mutationError(error.message, 409);
     }
     console.error("[service/bdc/clients] Falha ao criar cliente:", error);
+    captureMutationError(error, { service: "bdc.client.create", actor });
     return mutationError("Erro interno ao cadastrar cliente.", 500);
   }
 }

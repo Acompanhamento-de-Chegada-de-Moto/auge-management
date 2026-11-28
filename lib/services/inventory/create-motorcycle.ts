@@ -1,5 +1,6 @@
 import "server-only";
 import { createMotorcycle } from "@/lib/data/motorcycle";
+import { captureMutationError } from "@/lib/server/capture-mutation-error";
 import {
   type MutationActor,
   type MutationResult,
@@ -54,6 +55,10 @@ export async function createInventoryMotorcycle(
       );
     }
     console.error("[service/inventory/motorcycles] Falha ao criar:", error);
+    captureMutationError(error, {
+      service: "inventory.motorcycle.create",
+      actor,
+    });
     return mutationError("Erro interno ao cadastrar motocicleta.", 500);
   }
 }

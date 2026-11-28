@@ -2,6 +2,7 @@ import "server-only";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { deleteUser, updateUserAccount } from "@/lib/data/user";
+import { captureMutationError } from "@/lib/server/capture-mutation-error";
 import {
   type MutationActor,
   type MutationResult,
@@ -14,7 +15,7 @@ const idSchema = z.string().min(1).max(100);
 
 export async function updateTeamUser(
   input: unknown,
-  _actor: MutationActor,
+  actor: MutationActor,
   userId: string,
 ): Promise<MutationResult> {
   if (!idSchema.safeParse(userId).success)
@@ -41,6 +42,11 @@ export async function updateTeamUser(
     return mutationSuccess({ message: "Usuário atualizado com sucesso." });
   } catch (error) {
     console.error("[service/admin/users/:userId] Falha ao atualizar:", error);
+    captureMutationError(error, {
+      service: "users.user.update",
+      actor,
+      extra: { userId },
+    });
     return mutationError("Não foi possível atualizar o usuário.", 500);
   }
 }
@@ -68,6 +74,11 @@ export async function removeTeamUser(
     return mutationSuccess({ message: "Usuário removido com sucesso." });
   } catch (error) {
     console.error("[service/admin/users/:userId] Falha ao excluir:", error);
+    captureMutationError(error, {
+      service: "users.user.delete",
+      actor,
+      extra: { userId },
+    });
     return mutationError("Não foi possível remover o usuário.", 500);
   }
 }

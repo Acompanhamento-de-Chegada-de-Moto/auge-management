@@ -1,6 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { importMotorcycleSpreadsheet } from "@/lib/data/motorcycle";
+import { captureMutationError } from "@/lib/server/capture-mutation-error";
 import {
   type MutationActor,
   type MutationResult,
@@ -45,6 +46,7 @@ export async function importInventory(
     });
   } catch (error) {
     console.error("[service/inventory/import] Falha na importação:", error);
+    captureMutationError(error, { service: "inventory.import", actor });
     return mutationError("Não foi possível concluir a importação.", 500);
   }
 }
