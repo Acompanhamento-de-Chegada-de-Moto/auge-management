@@ -1,6 +1,7 @@
 import "server-only";
 import { revalidatePath } from "next/cache";
 import { createTicket } from "@/lib/data/ticket";
+import { captureMutationError } from "@/lib/server/capture-mutation-error";
 import {
   type MutationActor,
   type MutationResult,
@@ -31,6 +32,7 @@ export async function openTicket(
     );
   } catch (error) {
     console.error("[service/support/tickets] Falha ao criar:", error);
+    captureMutationError(error, { service: "support.ticket.create", actor });
     return mutationError("Erro interno ao criar ticket.", 500);
   }
 }

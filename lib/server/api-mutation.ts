@@ -1,5 +1,6 @@
 import "server-only";
 
+import * as Sentry from "@sentry/nextjs";
 import {
   apiError,
   assertSameOrigin,
@@ -46,6 +47,13 @@ export async function runApiMutation(
       return apiError("Requisição muito grande.", 413);
     if (error instanceof SyntaxError) return apiError("JSON inválido.", 400);
     console.error("[api mutation]", error);
+    Sentry.captureException(error, {
+      tags: {
+        transport: "route",
+        method: request.method,
+        path: new URL(request.url).pathname,
+      },
+    });
     return apiError("Não foi possível concluir a operação.", 500);
   }
 }

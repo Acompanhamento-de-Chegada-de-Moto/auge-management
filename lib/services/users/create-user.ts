@@ -1,6 +1,7 @@
 import "server-only";
 import { revalidatePath } from "next/cache";
 import { createUser } from "@/lib/data/user";
+import { captureMutationError } from "@/lib/server/capture-mutation-error";
 import {
   type MutationActor,
   type MutationResult,
@@ -11,7 +12,7 @@ import { createUserSchema } from "@/validators/create-user-schema";
 
 export async function createTeamUser(
   input: unknown,
-  _actor: MutationActor,
+  actor: MutationActor,
 ): Promise<MutationResult> {
   try {
     const parsed = createUserSchema.safeParse(input);
@@ -28,6 +29,7 @@ export async function createTeamUser(
     );
   } catch (error) {
     console.error("[service/admin/users] Falha ao criar:", error);
+    captureMutationError(error, { service: "users.user.create", actor });
     return mutationError("Não foi possível criar o usuário.", 409);
   }
 }

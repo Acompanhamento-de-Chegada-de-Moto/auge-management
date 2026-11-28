@@ -6,6 +6,7 @@ import {
   getTicketOwnerId,
   updateTicketStatus,
 } from "@/lib/data/ticket";
+import { captureMutationError } from "@/lib/server/capture-mutation-error";
 import {
   type MutationActor,
   type MutationResult,
@@ -21,7 +22,7 @@ const statusSchema = z.object({
 
 export async function changeTicketStatus(
   input: unknown,
-  _actor: MutationActor,
+  actor: MutationActor,
   ticketId: string,
 ): Promise<MutationResult> {
   if (!z.string().uuid().safeParse(ticketId).success)
@@ -39,6 +40,11 @@ export async function changeTicketStatus(
       "[service/support/tickets/:ticketId] Falha ao atualizar:",
       error,
     );
+    captureMutationError(error, {
+      service: "support.ticket.updateStatus",
+      actor,
+      extra: { ticketId },
+    });
     return mutationError("Erro interno ao atualizar ticket.", 500);
   }
 }
@@ -77,6 +83,11 @@ export async function replyToTicket(
       "[service/support/tickets/:ticketId] Falha ao enviar mensagem:",
       error,
     );
+    captureMutationError(error, {
+      service: "support.ticket.reply",
+      actor,
+      extra: { ticketId },
+    });
     return mutationError("Erro interno ao enviar a mensagem.", 500);
   }
 }

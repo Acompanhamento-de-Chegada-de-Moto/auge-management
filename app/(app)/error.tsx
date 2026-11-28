@@ -1,13 +1,22 @@
 "use client";
 
+import * as Sentry from "@sentry/nextjs";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 
 export default function AppError({
+  error,
   reset,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  useEffect(() => {
+    Sentry.captureException(error, {
+      tags: { boundary: "app/(app)/error" },
+      extra: { digest: error.digest },
+    });
+  }, [error]);
   return (
     <section
       className="mx-auto flex max-w-xl flex-col items-center gap-4 p-8 text-center"

@@ -4,6 +4,6 @@ allowBuilds:
   msw: false
   prisma: false
   sharp: false
-ignoredBuiltDependencies:
-  - sharp
-  - unrs-resolver
+permissions:
+  dotenv:
+    skills: true

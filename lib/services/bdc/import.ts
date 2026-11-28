@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { importBDCSpreadsheet } from "@/lib/data/client";
 import { withDocumentAlias } from "@/lib/document";
+import { captureMutationError } from "@/lib/server/capture-mutation-error";
 import {
   type MutationActor,
   type MutationResult,
@@ -49,6 +50,7 @@ export async function importClients(
     });
   } catch (error) {
     console.error("[service/bdc/import] Falha na importação:", error);
+    captureMutationError(error, { service: "bdc.import", actor });
     return mutationError("Não foi possível concluir a importação.", 500);
   }
 }

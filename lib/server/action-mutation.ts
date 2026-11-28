@@ -1,5 +1,6 @@
 import "server-only";
 
+import * as Sentry from "@sentry/nextjs";
 import { headers } from "next/headers";
 import { checkMutationRateLimit } from "@/lib/api/auth";
 import { auth } from "@/lib/auth";
@@ -49,6 +50,13 @@ export async function runActionMutation(options: {
     };
   } catch (error) {
     console.error("[server action]", error);
+    Sentry.captureException(error, {
+      tags: {
+        transport: "action",
+        scope: options.scope,
+        method: options.method,
+      },
+    });
     return {
       status: "error",
       message: "Não foi possível concluir a operação. Tente novamente.",

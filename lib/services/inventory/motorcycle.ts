@@ -4,6 +4,7 @@ import {
   deleteMotorcycle,
   updateMotorcycleSafely,
 } from "@/lib/data/motorcycle";
+import { captureMutationError } from "@/lib/server/capture-mutation-error";
 import {
   type MutationActor,
   type MutationResult,
@@ -52,6 +53,11 @@ export async function updateInventoryMotorcycle(
       "[service/inventory/motorcycles/:id] Falha ao atualizar:",
       error,
     );
+    captureMutationError(error, {
+      service: "inventory.motorcycle.update",
+      actor,
+      extra: { motorcycleId },
+    });
     return mutationError("Erro interno ao atualizar a motocicleta.", 500);
   }
 }
@@ -80,6 +86,11 @@ export async function removeInventoryMotorcycle(
       "[service/inventory/motorcycles/:id] Falha ao excluir:",
       error,
     );
+    captureMutationError(error, {
+      service: "inventory.motorcycle.delete",
+      actor,
+      extra: { motorcycleId },
+    });
     return mutationError("Erro interno ao excluir a motocicleta.", 500);
   }
 }
