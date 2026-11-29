@@ -1,7 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
 import { deleteUserAction } from "@/app/(app)/squad/_actions/users";
-import { ConfirmDeleteDialog } from "@/components/ConfirmDeleteDialog";
+import { ConfirmDeleteDialog } from "@/components/confirm-delete-dialog";
 
 export function DeleteUserDialog({
   userId,

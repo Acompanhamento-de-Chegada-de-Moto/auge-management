@@ -1,7 +1,7 @@
 import "server-only";
 
-import { prisma } from "@/lib/db";
-import { normalizeDocument, validateDocument } from "@/lib/document";
+import { prisma } from "@/lib/db/client";
+import { normalizeDocument, validateDocument } from "@/lib/shared/document";
 
 export interface BDCSpreadsheetRow {
   chassi: string;

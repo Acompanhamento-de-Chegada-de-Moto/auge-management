@@ -32,10 +32,10 @@ function load(path, dependencies = {}) {
   });
   return module.exports;
 }
-const arrival = load("lib/arrival.ts");
+const arrival = load("lib/domain/arrival.ts");
 const schemas = load("lib/check-in/schemas.ts");
 const credentials = load("lib/check-in/credentials.ts");
-const where = load("lib/data/arrival-status.ts", { "@/lib/arrival": arrival });
+const where = load("lib/data/arrival-status.ts", { "@/lib/domain/arrival": arrival });
 
 test("login com PIN persiste sessão e cookie por 30 dias", async () => {
   let storedExpiry;
@@ -52,7 +52,7 @@ test("login com PIN persiste sessão e cookie por 30 dias", async () => {
       }),
     },
     "@/lib/api/auth": { checkMutationRateLimit: async () => null },
-    "@/lib/arrival": arrival,
+    "@/lib/domain/arrival": arrival,
     "@/lib/check-in/access": {},
     "@/lib/check-in/credentials": {
       verifyPin: async () => true,
@@ -90,7 +90,7 @@ test("check-in aceita conta existente, rejeita usuário banido e prioriza o PIN 
   let staff = null;
   const access = load("lib/check-in/access.ts", {
     "next/headers": { headers: async () => new Headers() },
-    "@/lib/auth": { auth: { api: { getSession: async () => staff } } },
+    "@/lib/auth/server": { auth: { api: { getSession: async () => staff } } },
     "./session": { getCheckInSession: async () => operator },
   });
   assert.equal(await access.getCheckInAccess(), null);
@@ -128,7 +128,7 @@ test("nome de operador aceita espaços e homônimos não selecionam credenciais 
   );
   let operators = [{ id: "one" }];
   const dal = load("lib/data/check-in.ts", {
-    "@/lib/db": {
+    "@/lib/db/client": {
       prisma: { checkInOperator: { findMany: async () => operators } },
     },
     "./arrival-status": where,
@@ -142,7 +142,7 @@ test("recebimento por conta revalida sessão na transação e registra o usuári
   let authorized = true;
   let received = null;
   const service = load("lib/services/check-in/receive.ts", {
-    "@/lib/db": {
+    "@/lib/db/client": {
       prisma: {
         $transaction: (callback) =>
           callback({
@@ -219,7 +219,7 @@ test("excluir operador exige ADMIN, valida UUID e trata cadastro inexistente", a
   let count = 1;
   const runAction = load("lib/server/action-mutation.ts", {
     "next/headers": { headers: async () => new Headers() },
-    "@/lib/auth": {
+    "@/lib/auth/server": {
       auth: {
         api: {
           getSession: async () =>
@@ -413,7 +413,7 @@ test("confirmações concorrentes geram um único recibo e preservam o primeiro 
     },
   };
   const dal = load("lib/data/check-in.ts", {
-    "@/lib/db": { prisma: { $transaction: (callback) => callback(tx) } },
+    "@/lib/db/client": { prisma: { $transaction: (callback) => callback(tx) } },
     "./arrival-status": where,
   });
   const input = {
@@ -424,7 +424,7 @@ test("confirmações concorrentes geram um único recibo e preservam o primeiro 
     sessionId: "session",
   };
   const service = load("lib/services/check-in/receive.ts", {
-    "@/lib/db": { prisma: { $transaction: (callback) => callback(tx) } },
+    "@/lib/db/client": { prisma: { $transaction: (callback) => callback(tx) } },
     "@/lib/data/check-in": dal,
   });
   await Promise.all([
@@ -440,7 +440,7 @@ test("confirmações concorrentes geram um único recibo e preservam o primeiro 
 test("sessão revogada entre consulta e confirmação impede qualquer alteração", async () => {
   const tx = { $queryRaw: async () => [] };
   const service = load("lib/services/check-in/receive.ts", {
-    "@/lib/db": { prisma: { $transaction: (callback) => callback(tx) } },
+    "@/lib/db/client": { prisma: { $transaction: (callback) => callback(tx) } },
     "@/lib/data/check-in": {},
   });
   assert.equal(
@@ -455,7 +455,7 @@ test("sessão revogada entre consulta e confirmação impede qualquer alteraçã
 test("cron exclui motos recebidas e usa a previsão vencida", async () => {
   let condition;
   const dal = load("lib/data/check-in.ts", {
-    "@/lib/db": {
+    "@/lib/db/client": {
       prisma: {
         motorcycle: {
           updateMany: async ({ where: filter }) => {
@@ -479,7 +479,7 @@ test("ações públicas exigem sessão antes de consultar ou confirmar", async (
   const api = load("app/(public)/check-in/_actions/check-in.ts", {
     "next/headers": {},
     "@/lib/api/auth": {},
-    "@/lib/arrival": arrival,
+    "@/lib/domain/arrival": arrival,
     "@/lib/check-in/credentials": credentials,
     "@/lib/check-in/revalidate": {},
     "@/lib/check-in/schemas": schemas,
@@ -541,7 +541,7 @@ test("PIN inválido registra falha e jamais emite cookie ou sessão", async () =
   const api = load("app/(public)/check-in/_actions/check-in.ts", {
     "next/headers": { headers: async () => new Headers() },
     "@/lib/api/auth": { checkMutationRateLimit: async () => null },
-    "@/lib/arrival": arrival,
+    "@/lib/domain/arrival": arrival,
     "@/lib/check-in/credentials": { verifyPin: async () => false },
     "@/lib/check-in/revalidate": {},
     "@/lib/check-in/schemas": schemas,
@@ -572,7 +572,7 @@ test("bloqueio de tentativas interrompe login antes da verificação do PIN", as
   const api = load("app/(public)/check-in/_actions/check-in.ts", {
     "next/headers": { headers: async () => new Headers() },
     "@/lib/api/auth": { checkMutationRateLimit: async () => ({ status: 429 }) },
-    "@/lib/arrival": arrival,
+    "@/lib/domain/arrival": arrival,
     "@/lib/check-in/credentials": {},
     "@/lib/check-in/revalidate": {},
     "@/lib/check-in/schemas": schemas,

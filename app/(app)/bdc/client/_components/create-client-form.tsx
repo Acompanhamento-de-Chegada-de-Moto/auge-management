@@ -11,7 +11,7 @@ import { createClientAction } from "@/app/(app)/bdc/_actions/clients";
 import { CustomerSection } from "@/app/(app)/bdc/client/_components/customer-section";
 import { MotorcycleSection } from "@/app/(app)/bdc/client/_components/motorcycle-section";
 import { RegistrationSection } from "@/app/(app)/bdc/client/_components/registration-section";
-import { FormWorkspace } from "@/components/layout/FormWorkspace";
+import { FormWorkspace } from "@/components/layout/form-workspace";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import {

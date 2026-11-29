@@ -13,7 +13,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/shared/utils";
 import { searchMotorcycleByChassis } from "@/lib/api/client";
 import type { CustomerFormData } from "@/validators/customer-schema";
 import { SectionHeader } from "../../_components/section-header";

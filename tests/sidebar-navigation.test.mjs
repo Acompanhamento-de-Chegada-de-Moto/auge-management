@@ -33,7 +33,7 @@ function load(path, dependencies = {}) {
   return module.exports;
 }
 test("sidebar seleciona apenas a rota mais específica e preserva permissões", () => {
-  const navigation = load("lib/sidebar-navigation.ts");
+  const navigation = load("lib/navigation/sidebar.ts");
   const admin = navigation.getSidebarSections("ADMIN");
   assert.equal(
     navigation.getActiveSidebarHref("/squad/check-in", admin),

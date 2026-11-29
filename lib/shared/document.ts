@@ -1,4 +1,4 @@
-import { validateCPF } from "./cpf";
+import { validateCPF } from "@/lib/shared/cpf";
 
 /** Remove only formatting. Invalid symbols must not silently become valid IDs. */
 export function normalizeDocument(value: string): string {
@@ -12,7 +12,7 @@ export function isLegacyDocument(value: string): boolean {
   return /^TEMP-[A-Z0-9]{1,40}$/.test(value);
 }
 
-/** Keep existing REST clients that still send `cpf` working during rollout. */
+/** Accept the legacy `cpf` payload key while stored records use `document`. */
 export function withDocumentAlias(value: unknown): unknown {
   if (!value || typeof value !== "object" || Array.isArray(value)) return value;
   const input = value as Record<string, unknown>;

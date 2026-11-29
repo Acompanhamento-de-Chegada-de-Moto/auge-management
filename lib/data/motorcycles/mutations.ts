@@ -1,7 +1,7 @@
 import "server-only";
 
 import { recordStaffArrival } from "@/lib/data/record-staff-arrival";
-import { prisma } from "@/lib/db";
+import { prisma } from "@/lib/db/client";
 
 type RegistrationStatus = "NO_PLATE" | "PLATING" | "PLATED";
 

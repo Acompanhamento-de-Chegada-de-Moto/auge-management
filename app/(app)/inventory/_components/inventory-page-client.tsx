@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useListNavigation } from "@/hooks/use-list-navigation";
-import MotorcycleTable, { type MotorcycleTableProps } from "./MotorcycleTable";
+import MotorcycleTable, { type MotorcycleTableProps } from "./motorcycle-table";
 
 export function InventoryPageClient(props: MotorcycleTableProps) {
   const { isPending, navigate, clear } = useListNavigation();

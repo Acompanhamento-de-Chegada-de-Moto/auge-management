@@ -5,7 +5,7 @@ import {
   arrivalDelayedWhere,
   arrivalInTransitWhere,
 } from "@/lib/data/arrival-status";
-import { prisma } from "@/lib/db";
+import { prisma } from "@/lib/db/client";
 
 export interface DashboardSummary {
   totalClients: number;

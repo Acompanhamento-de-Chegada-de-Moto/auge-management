@@ -1,7 +1,7 @@
 "use client";
 
 import type { Control, FieldValues, Path } from "react-hook-form";
-import { DateInput } from "@/components/DateInput";
+import { DateInput } from "@/components/date-input";
 import {
   FormField,
   FormControl,

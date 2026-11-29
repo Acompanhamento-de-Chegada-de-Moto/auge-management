@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { getClientById } from "@/lib/data/client";
 import { getSetting } from "@/lib/data/settings";
-import { ClientCard } from "../../_components/ClientCard";
-import { TrackingShell } from "../../_components/TrackingShell";
+import { ClientCard } from "../../_components/client-card";
+import { TrackingShell } from "../../_components/tracking-shell";
 
 export const metadata: Metadata = { title: "Atendimento do cliente" };
 export default async function ClientTrackingPage({

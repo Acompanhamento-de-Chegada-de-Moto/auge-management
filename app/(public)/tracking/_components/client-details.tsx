@@ -1,5 +1,5 @@
-import { formatDocument, isLegacyDocument } from "@/lib/document";
-import { formatDateBR } from "@/lib/utils";
+import { formatDocument, isLegacyDocument } from "@/lib/shared/document";
+import { formatDateBR } from "@/lib/shared/utils";
 
 export function ClientDetails({
   client,

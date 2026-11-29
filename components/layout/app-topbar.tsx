@@ -3,7 +3,7 @@
 import { ExternalLink, Keyboard } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ModeToggle } from "@/components/ModeToggle";
+import { ModeToggle } from "@/components/mode-toggle";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 
 const routeLabels: Array<[RegExp, string, string]> = [

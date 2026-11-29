@@ -2,13 +2,13 @@ import { PlusIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { MotorcycleSpreadsheetUploadDialog } from "@/app/(app)/inventory/_components/MotorcycleSpreadsheetUploadDialog";
+import { MotorcycleSpreadsheetUploadDialog } from "@/app/(app)/inventory/_components/motorcycle-spreadsheet-upload-dialog";
 import { getInventoryListing } from "@/app/data/user/get-listings";
-import { Page, PageHeader } from "@/components/layout/Page";
+import { Page, PageHeader } from "@/components/layout/page";
 import { Button } from "@/components/ui/button";
 import { ListWorkspaceSkeleton } from "@/components/ui/list-workspace-skeleton";
-import { normalizeForecastDateRange } from "@/lib/forecast-date-range";
-import { InventoryPageClient } from "./_components/InventoryPageClient";
+import { normalizeForecastDateRange } from "@/lib/domain/forecast-date-range";
+import { InventoryPageClient } from "./_components/inventory-page-client";
 
 export const metadata: Metadata = {
   title: "Estoque",

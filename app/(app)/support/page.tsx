@@ -5,7 +5,7 @@ import {
   managerGetOwnTickets,
 } from "@/app/data/admin/admin-get-tickets";
 import { requireManager } from "@/app/data/admin/require-manager";
-import { Page, PageHeader } from "@/components/layout/Page";
+import { Page, PageHeader } from "@/components/layout/page";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,

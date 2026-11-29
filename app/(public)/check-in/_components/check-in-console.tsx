@@ -6,21 +6,21 @@ import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 import type { z } from "zod";
-import { getArrivalStatus } from "@/lib/bdc-data";
+import { getArrivalStatus } from "@/lib/domain/bdc-data";
 import {
   type CheckInMotorcycle,
   chassisSchema,
   pinLoginSchema,
   qrChassisSchema,
 } from "@/lib/check-in/schemas";
-import { formatDateBR } from "@/lib/utils";
+import { formatDateBR } from "@/lib/shared/utils";
 import {
   confirmArrivalAction,
   loginCheckInAction,
   logoutCheckInAction,
   lookupMotorcycleAction,
 } from "../_actions/check-in";
-import { QrScanner } from "./QrScanner";
+import { QrScanner } from "./qr-scanner";
 
 export function CheckInConsole({
   operator,

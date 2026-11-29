@@ -4,8 +4,8 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { SidebarFooter } from "@/components/ui/sidebar";
-import { authClient } from "@/lib/auth-client";
-import { initialsOf } from "@/lib/utils";
+import { authClient } from "@/lib/auth/client";
+import { initialsOf } from "@/lib/shared/utils";
 
 export type SidebarUser = {
   name: string;

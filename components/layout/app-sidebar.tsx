@@ -7,8 +7,8 @@ import {
   SidebarHeader,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { SidebarAccount, type SidebarUser } from "./SidebarAccount";
-import { SidebarNavigation } from "./SidebarNavigation";
+import { SidebarAccount, type SidebarUser } from "./sidebar-account";
+import { SidebarNavigation } from "./sidebar-navigation";
 
 export function AppSidebar({
   logoUrl,

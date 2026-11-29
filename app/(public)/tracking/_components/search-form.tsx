@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { Controller, useForm } from "react-hook-form";
 import type { z } from "zod";
-import { maskDocumentIncremental } from "@/lib/document";
+import { maskDocumentIncremental } from "@/lib/shared/document";
 import { documentSearchSchema } from "@/validators/document-search-schema";
 
 export function SearchForm({

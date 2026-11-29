@@ -1,7 +1,7 @@
 import "server-only";
 
-import { prisma } from "@/lib/db";
-import { normalizeDocument } from "@/lib/document";
+import { prisma } from "@/lib/db/client";
+import { normalizeDocument } from "@/lib/shared/document";
 
 export async function createClient(data: {
   document: string;

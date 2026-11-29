@@ -17,7 +17,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import type { ApiResponse } from "@/lib/types";
+import type { ApiResponse } from "@/lib/shared/types";
 
 interface ConfirmDeleteDialogProps {
   action: () => Promise<ApiResponse>;

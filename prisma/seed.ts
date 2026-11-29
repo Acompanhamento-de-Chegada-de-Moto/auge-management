@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { createUser } from "@/lib/data/user";
-import { prisma } from "@/lib/db";
+import { prisma } from "@/lib/db/client";
 
 async function main() {
   const name = process.env.ADMIN_NAME;

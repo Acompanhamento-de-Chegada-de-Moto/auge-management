@@ -21,7 +21,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { initialsOf } from "@/lib/utils";
+import { initialsOf } from "@/lib/shared/utils";
 import {
   type ReplyTicketInput,
   replyTicketSchema,

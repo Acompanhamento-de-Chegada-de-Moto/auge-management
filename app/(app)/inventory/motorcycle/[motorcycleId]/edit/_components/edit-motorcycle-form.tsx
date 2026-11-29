@@ -2,7 +2,7 @@
 
 import { updateMotorcycleAction } from "@/app/(app)/inventory/_actions/motorcycles";
 import type { getMotorcycleByIdWithClient } from "@/lib/data/motorcycle";
-import { MotorcycleForm } from "../../../_components/MotorcycleForm";
+import { MotorcycleForm } from "../../../_components/motorcycle-form";
 
 type Motorcycle = NonNullable<
   Awaited<ReturnType<typeof getMotorcycleByIdWithClient>>

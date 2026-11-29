@@ -3,9 +3,9 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { publicGetMotorcycleById } from "@/app/data/public/public-get-motorcycle";
 import { getSetting } from "@/lib/data/settings";
-import { ClientDetails } from "../../_components/ClientDetails";
-import { MotorcycleCard } from "../../_components/MotorcycleCard";
-import { TrackingShell } from "../../_components/TrackingShell";
+import { ClientDetails } from "../../_components/client-details";
+import { MotorcycleCard } from "../../_components/motorcycle-card";
+import { TrackingShell } from "../../_components/tracking-shell";
 
 export const metadata: Metadata = { title: "Situação da motocicleta" };
 export default async function MotorcycleTrackingPage({

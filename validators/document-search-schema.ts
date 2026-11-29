@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { normalizeDocument, validateDocument } from "@/lib/document";
+import { normalizeDocument, validateDocument } from "@/lib/shared/document";
 
 export const documentSearchSchema = z.object({
   document: z

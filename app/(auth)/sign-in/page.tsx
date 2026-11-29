@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Image from "next/image";
 import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
-import LoginForm from "./_components/LoginForm";
+import { auth } from "@/lib/auth/server";
+import LoginForm from "./_components/login-form";
 
 export const metadata: Metadata = {
   title: "Entrar",

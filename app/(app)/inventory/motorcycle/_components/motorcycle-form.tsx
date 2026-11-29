@@ -7,8 +7,8 @@ import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type { z } from "zod/v3";
-import { DateInput } from "@/components/DateInput";
-import { FormWorkspace } from "@/components/layout/FormWorkspace";
+import { DateInput } from "@/components/date-input";
+import { FormWorkspace } from "@/components/layout/form-workspace";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -27,7 +27,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import type { ApiResponse } from "@/lib/types";
+import type { ApiResponse } from "@/lib/shared/types";
 import {
   type CreateMotorcycleType,
   createMotorcycleSchema,

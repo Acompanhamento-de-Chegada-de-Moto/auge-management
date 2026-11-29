@@ -1,7 +1,7 @@
 "use client";
 
 import { createMotorcycleAction } from "@/app/(app)/inventory/_actions/motorcycles";
-import { MotorcycleForm } from "./MotorcycleForm";
+import { MotorcycleForm } from "./motorcycle-form";
 
 export function CreateMotorcycleForm() {
   return (

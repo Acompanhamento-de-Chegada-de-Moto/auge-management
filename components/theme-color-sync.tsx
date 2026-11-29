@@ -1,4 +1,4 @@
-// components/ThemeColorSync.tsx
+// components/theme-color-sync.tsx
 "use client";
 
 import { useTheme } from "next-themes";

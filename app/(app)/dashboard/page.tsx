@@ -2,7 +2,7 @@ import { LayoutDashboard } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { requireAdmin } from "@/app/data/admin/require-admin";
-import { Page, PageHeader } from "@/components/layout/Page";
+import { Page, PageHeader } from "@/components/layout/page";
 import { getDashboardSummary } from "@/lib/data/dashboard";
 
 import { DashboardClient } from "./_components/dashboard-client";

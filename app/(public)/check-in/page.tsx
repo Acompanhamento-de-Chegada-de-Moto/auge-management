@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import { RoutePending } from "@/components/layout/RoutePending";
+import { RoutePending } from "@/components/layout/route-pending";
 import { getCheckInAccess } from "@/lib/check-in/access";
-import { CheckInConsole } from "./_components/CheckInConsole";
+import { CheckInConsole } from "./_components/check-in-console";
 
 export const metadata = { title: "Recebimento de motocicletas" };
 export default function CheckInPage() {

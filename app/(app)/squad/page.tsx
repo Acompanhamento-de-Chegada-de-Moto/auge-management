@@ -1,5 +1,5 @@
 import { adminGetUsers } from "@/app/data/admin/admin-get-users";
-import { Page, PageHeader } from "@/components/layout/Page";
+import { Page, PageHeader } from "@/components/layout/page";
 import { CreateUserDialog } from "./_components/create-user-dialog";
 import { UsersTable } from "./_components/users-table";
 

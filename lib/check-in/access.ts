@@ -1,6 +1,6 @@
 import "server-only";
 import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
+import { auth } from "@/lib/auth/server";
 import { getCheckInSession } from "./session";
 
 export async function getCheckInAccess() {

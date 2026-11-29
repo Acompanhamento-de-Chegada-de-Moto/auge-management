@@ -2,12 +2,12 @@ import { PlusIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { SpreadsheetUploadDialog } from "@/app/(app)/bdc/_components/SpreadsheetUploadDialog";
+import { SpreadsheetUploadDialog } from "@/app/(app)/bdc/_components/spreadsheet-upload-dialog";
 import { getBdcListing } from "@/app/data/user/get-listings";
-import { Page, PageHeader } from "@/components/layout/Page";
+import { Page, PageHeader } from "@/components/layout/page";
 import { Button } from "@/components/ui/button";
-import { normalizeForecastDateRange } from "@/lib/forecast-date-range";
-import { BdcPageClient } from "./_components/BdcPageClient";
+import { normalizeForecastDateRange } from "@/lib/domain/forecast-date-range";
+import { BdcPageClient } from "./_components/bdc-page-client";
 import { BDCPageSkeleton } from "./_components/bdc-page-skeleton";
 import { mapClientsToRows } from "./_lib/client-mapper";
 

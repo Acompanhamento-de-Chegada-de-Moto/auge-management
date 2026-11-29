@@ -17,7 +17,7 @@ import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { updateClientAction } from "@/app/(app)/bdc/_actions/clients";
-import { FormWorkspace } from "@/components/layout/FormWorkspace";
+import { FormWorkspace } from "@/components/layout/form-workspace";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -30,8 +30,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { searchMotorcycleByChassis } from "@/lib/api/client";
 import type { getClientById } from "@/lib/data/client";
-import { formatDocument } from "@/lib/document";
-import { cn } from "@/lib/utils";
+import { formatDocument } from "@/lib/shared/document";
+import { cn } from "@/lib/shared/utils";
 import {
   type CustomerFormData,
   editCustomerSchema,

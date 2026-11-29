@@ -1,7 +1,7 @@
 import "server-only";
 
-import { auth } from "@/lib/auth";
-import { prisma } from "@/lib/db";
+import { auth } from "@/lib/auth/server";
+import { prisma } from "@/lib/db/client";
 
 export async function createUser(data: {
   name: string;

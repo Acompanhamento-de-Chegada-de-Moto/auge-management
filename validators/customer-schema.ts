@@ -3,7 +3,7 @@ import {
   isLegacyDocument,
   normalizeDocument,
   validateDocument,
-} from "@/lib/document";
+} from "@/lib/shared/document";
 
 export const customerSchema = z
   .object({

@@ -8,7 +8,7 @@ import {
   type ForecastDateRange,
   forecastDateRangeSchema,
   formatForecastDateRange,
-} from "@/lib/forecast-date-range";
+} from "@/lib/domain/forecast-date-range";
 import { Button } from "./button";
 import { Input } from "./input";
 

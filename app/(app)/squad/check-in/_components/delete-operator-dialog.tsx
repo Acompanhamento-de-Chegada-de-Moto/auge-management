@@ -1,6 +1,6 @@
 "use client";
 import { Trash2 } from "lucide-react";
-import { ConfirmDeleteDialog } from "@/components/ConfirmDeleteDialog";
+import { ConfirmDeleteDialog } from "@/components/confirm-delete-dialog";
 import { Button } from "@/components/ui/button";
 import { deleteOperatorAction } from "../_actions/operators";
 

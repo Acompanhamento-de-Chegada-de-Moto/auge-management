@@ -1,6 +1,6 @@
 import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
-import { prisma } from "@/lib/db";
+import { prisma } from "@/lib/db/client";
 import { arrivalDelayedWhere } from "./arrival-status";
 
 const motorcycleSelect = {

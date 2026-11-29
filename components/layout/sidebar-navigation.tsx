@@ -22,7 +22,7 @@ import {
   getActiveSidebarHref,
   getSidebarSections,
   type SidebarItem,
-} from "@/lib/sidebar-navigation";
+} from "@/lib/navigation/sidebar";
 
 const icons: Record<SidebarItem["icon"], typeof Package> = {
   dashboard: LayoutDashboard,

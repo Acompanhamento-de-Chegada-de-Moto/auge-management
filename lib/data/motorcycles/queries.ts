@@ -1,15 +1,15 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import type { Prisma } from "@/generated/prisma/client";
-import { businessDate, withArrivalStatus } from "@/lib/arrival";
+import { businessDate, withArrivalStatus } from "@/lib/domain/arrival";
 import {
   arrivalArrivedWhere,
   arrivalDelayedWhere,
   arrivalInTransitWhere,
 } from "@/lib/data/arrival-status";
 import { listingCacheTags } from "@/lib/data/listing-cache-tags";
-import { prisma } from "@/lib/db";
-import { forecastDateBounds } from "@/lib/forecast-date-range";
+import { prisma } from "@/lib/db/client";
+import { forecastDateBounds } from "@/lib/domain/forecast-date-range";
 
 async function getCachedEstoqueFilterOptions() {
   "use cache";

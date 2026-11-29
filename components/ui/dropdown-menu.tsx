@@ -11,7 +11,7 @@ import {
 } from "react";
 import type * as React from "react";
 import { CheckIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/shared/utils";
 import { Slot } from "@/components/ui/slot";
 
 type MenuContextValue = {

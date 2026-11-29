@@ -3,7 +3,7 @@
 import { Cookie } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { getCookieConsent, setCookieConsent } from "@/lib/cookies";
+import { getCookieConsent, setCookieConsent } from "@/lib/shared/cookies";
 
 export function CookieConsentBanner() {
   const [visible, setVisible] = useState(false);

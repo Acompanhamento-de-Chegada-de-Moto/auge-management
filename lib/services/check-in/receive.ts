@@ -1,6 +1,6 @@
 import "server-only";
 import { receiveMotorcycle } from "@/lib/data/check-in";
-import { prisma } from "@/lib/db";
+import { prisma } from "@/lib/db/client";
 
 export async function receiveCheckInMotorcycle(input: {
   motorcycleId: string;

@@ -9,9 +9,9 @@ import {
   getArrivalStatus,
   getStatusColor,
   mapRegistrationStatusLabel,
-} from "@/lib/bdc-data";
-import { formatDocument } from "@/lib/document";
-import { formatDateBR } from "@/lib/utils";
+} from "@/lib/domain/bdc-data";
+import { formatDocument } from "@/lib/shared/document";
+import { formatDateBR } from "@/lib/shared/utils";
 import type { ClientRow } from "../_lib/types";
 import { BDCRowActions } from "./bdc-row-actions";
 

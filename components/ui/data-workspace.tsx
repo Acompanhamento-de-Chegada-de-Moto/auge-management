@@ -2,7 +2,7 @@
 
 import { AlignJustify, List, X } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/shared/utils";
 
 /** One composition for operational lists; filtering remains owned by the URL. */
 export function DataWorkspace({

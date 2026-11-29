@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/shared/utils";
 
 const alertVariants = cva(
   "alert group/alert relative w-full rounded-2xl border border-base-300/70 px-4 py-3 text-sm [&>svg+div]:translate-y-[-3px] [&>svg]:text-current",

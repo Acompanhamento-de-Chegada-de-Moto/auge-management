@@ -2,7 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ReloadButton } from "./ReloadButton";
+import { ReloadButton } from "./reload-button";
 
 export function TrackingShell({
   children,

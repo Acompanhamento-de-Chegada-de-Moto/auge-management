@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { toast } from "sonner";
-import type { ApiResponse } from "@/lib/types";
-import { ACCEPTED_SPREADSHEET_TYPES } from "@/lib/constants";
+import type { ApiResponse } from "@/lib/shared/types";
+import { ACCEPTED_SPREADSHEET_TYPES } from "@/lib/shared/constants";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,

@@ -4,10 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAuth } from "@/app/data/user/require-auth";
-import { Page, PageHeader } from "@/components/layout/Page";
+import { Page, PageHeader } from "@/components/layout/page";
 import { buttonVariants } from "@/components/ui/button";
 import { getMotorcycleByIdWithClient } from "@/lib/data/motorcycle";
-import { EditMotorcycleForm } from "./_components/EditMotorcycleForm";
+import { EditMotorcycleForm } from "./_components/edit-motorcycle-form";
 
 export const metadata: Metadata = {
   title: "Editar Motocicleta",

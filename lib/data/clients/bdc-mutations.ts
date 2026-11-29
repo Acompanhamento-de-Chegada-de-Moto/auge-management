@@ -1,8 +1,8 @@
 import "server-only";
 
 import { recordStaffArrival } from "@/lib/data/record-staff-arrival";
-import { prisma } from "@/lib/db";
-import { isLegacyDocument } from "@/lib/document";
+import { prisma } from "@/lib/db/client";
+import { isLegacyDocument } from "@/lib/shared/document";
 
 type BDCArrivalStatus = "NO_INFORMATION" | "ARRIVED" | "DELAYED";
 type BDCRegistrationStatus = "NO_PLATE" | "PLATING" | "PLATED";

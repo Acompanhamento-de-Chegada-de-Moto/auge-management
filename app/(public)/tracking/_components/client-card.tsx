@@ -1,6 +1,6 @@
 import type { searchClients } from "@/lib/data/client";
-import { ClientDetails } from "./ClientDetails";
-import { MotorcycleCard } from "./MotorcycleCard";
+import { ClientDetails } from "./client-details";
+import { MotorcycleCard } from "./motorcycle-card";
 
 type Client = Awaited<ReturnType<typeof searchClients>>[number];
 export function ClientCard({ client }: { client: Client }) {

@@ -11,7 +11,7 @@ import {
   revokeOperatorAction,
   rotateOperatorPinAction,
 } from "../_actions/operators";
-import { DeleteOperatorDialog } from "./DeleteOperatorDialog";
+import { DeleteOperatorDialog } from "./delete-operator-dialog";
 
 type Operator = {
   id: string;

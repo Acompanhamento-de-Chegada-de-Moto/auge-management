@@ -3,7 +3,7 @@
 import { PencilIcon, SearchIcon, XIcon } from "lucide-react";
 import Link from "next/link";
 import { deleteMotorcycleAction } from "@/app/(app)/inventory/_actions/motorcycles";
-import { ConfirmDeleteDialog } from "@/components/ConfirmDeleteDialog";
+import { ConfirmDeleteDialog } from "@/components/confirm-delete-dialog";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { CopyValueButton } from "@/components/ui/copy-value-button";
 import { ActiveFilters, DataWorkspace } from "@/components/ui/data-workspace";
@@ -27,9 +27,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { getArrivalStatus } from "@/lib/bdc-data";
-import { formatForecastDateRange } from "@/lib/forecast-date-range";
-import { formatDateBR } from "@/lib/utils";
+import { getArrivalStatus } from "@/lib/domain/bdc-data";
+import { formatForecastDateRange } from "@/lib/domain/forecast-date-range";
+import { formatDateBR } from "@/lib/shared/utils";
 
 interface MotorcycleRow {
   id: string;

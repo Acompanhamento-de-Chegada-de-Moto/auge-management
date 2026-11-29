@@ -10,7 +10,7 @@ import {
   useFormContext,
 } from "react-hook-form";
 import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/shared/utils";
 import { Slot } from "@/components/ui/slot";
 
 const Form = FormProvider;

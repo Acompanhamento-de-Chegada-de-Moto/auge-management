@@ -15,7 +15,7 @@ import type * as React from "react";
 import { XIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slot } from "@/components/ui/slot";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/shared/utils";
 
 type DialogContextValue = {
   open: boolean;

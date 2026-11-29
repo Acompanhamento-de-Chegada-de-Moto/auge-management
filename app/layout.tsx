@@ -3,13 +3,13 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Suspense } from "react";
 import { Toaster } from "sonner";
-import { CookieConsentBanner } from "@/components/CookieConsentBanner";
-import { RoutePending } from "@/components/layout/RoutePending";
-import { ThemeColorSync } from "@/components/ThemeColorSync";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import { CookieConsentBanner } from "@/components/cookie-consent-banner";
+import { RoutePending } from "@/components/layout/route-pending";
+import { ThemeColorSync } from "@/components/theme-color-sync";
+import { ThemeProvider } from "@/components/theme-provider";
 import { GlobalLoadingBar } from "@/components/ui/global-loading-bar";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/shared/utils";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

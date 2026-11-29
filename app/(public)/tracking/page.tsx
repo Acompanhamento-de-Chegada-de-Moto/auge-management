@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { searchClients } from "@/lib/data/client";
 import { getSetting } from "@/lib/data/settings";
 import { documentSearchSchema } from "@/validators/document-search-schema";
-import { ClientCard } from "./_components/ClientCard";
-import { SearchForm } from "./_components/SearchForm";
-import { TrackingShell } from "./_components/TrackingShell";
+import { ClientCard } from "./_components/client-card";
+import { SearchForm } from "./_components/search-form";
+import { TrackingShell } from "./_components/tracking-shell";
 
 export const metadata: Metadata = { title: "Acompanhamento" };
 export default async function TrackingPage({

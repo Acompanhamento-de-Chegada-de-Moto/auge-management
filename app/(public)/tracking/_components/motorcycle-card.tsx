@@ -4,9 +4,9 @@ import {
   getArrivalStatus,
   getStatusColor,
   mapRegistrationStatusLabel,
-} from "@/lib/bdc-data";
-import { formatDateBR, maskChassis } from "@/lib/utils";
-import { CopyLinkButton } from "./CopyLinkButton";
+} from "@/lib/domain/bdc-data";
+import { formatDateBR, maskChassis } from "@/lib/shared/utils";
+import { CopyLinkButton } from "./copy-link-button";
 
 type TrackingMotorcycle = {
   id: string;

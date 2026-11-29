@@ -5,6 +5,12 @@ serviços/DAL de `lib/`. Código gerado do Prisma não foi refatorado manualment
 
 ## Consolidações
 
+- Estrutura: os componentes compartilhados e locais usam nomes de arquivo
+  `kebab-case`; `lib/` agrupa módulos por autenticação, domínio, integração,
+  persistência, serviços, infraestrutura de servidor e utilitários compartilhados.
+- Mutações: BDC, estoque, equipe e suporte entram por Server Actions. Os antigos
+  endpoints REST de mutação e seu adaptador foram removidos.
+
 - Exclusão: clientes, motos, usuários e operadores usam `ConfirmDeleteDialog`.
   Ele centraliza bloqueio durante a requisição, confirmação, mensagens e o estado
   “Registro não encontrado” com atualização da lista. As Actions mantêm seus guards.

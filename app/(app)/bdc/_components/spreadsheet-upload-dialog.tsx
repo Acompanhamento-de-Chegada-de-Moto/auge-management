@@ -2,7 +2,7 @@
 
 import * as XLSX from "xlsx";
 import { importClientsAction } from "@/app/(app)/bdc/_actions/clients";
-import { SpreadsheetImportDialog } from "@/components/SpreadsheetImportDialog";
+import { SpreadsheetImportDialog } from "@/components/spreadsheet-import-dialog";
 
 const COLUMN_MAP: Record<string, string> = {
   CLIENTE: "cliente",

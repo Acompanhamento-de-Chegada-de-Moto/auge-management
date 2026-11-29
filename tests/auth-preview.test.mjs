@@ -8,7 +8,7 @@ import ts from "typescript";
 
 const module = { exports: {} };
 const source = ts.transpileModule(
-  readFileSync(new URL("../lib/auth-base-url.ts", import.meta.url), "utf8"),
+  readFileSync(new URL("../lib/auth/base-url.ts", import.meta.url), "utf8"),
   {
     compilerOptions: {
       module: ts.ModuleKind.CommonJS,

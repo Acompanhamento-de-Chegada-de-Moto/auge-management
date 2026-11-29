@@ -1,9 +1,9 @@
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Page, PageHeader } from "@/components/layout/Page";
+import { Page, PageHeader } from "@/components/layout/page";
 import { buttonVariants } from "@/components/ui/button";
-import { CreateMotorcycleForm } from "../_components/CreateMotorcycleForm";
+import { CreateMotorcycleForm } from "../_components/create-motorcycle-form";
 
 export const metadata: Metadata = {
   title: "Nova Motocicleta",

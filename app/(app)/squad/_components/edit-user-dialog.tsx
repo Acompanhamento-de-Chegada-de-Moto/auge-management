@@ -25,7 +25,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { initialsOf } from "@/lib/utils";
+import { initialsOf } from "@/lib/shared/utils";
 import {
   type UpdateUserInput,
   updateUserSchema,

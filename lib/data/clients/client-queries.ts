@@ -1,15 +1,15 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import type { Prisma } from "@/generated/prisma/client";
-import { withArrivalStatus } from "@/lib/arrival";
+import { withArrivalStatus } from "@/lib/domain/arrival";
 import {
   arrivalArrivedWhere,
   arrivalDelayedWhere,
 } from "@/lib/data/arrival-status";
 import { listingCacheTags } from "@/lib/data/listing-cache-tags";
-import { prisma } from "@/lib/db";
-import { normalizeDocument, validateDocument } from "@/lib/document";
-import { forecastDateBounds } from "@/lib/forecast-date-range";
+import { prisma } from "@/lib/db/client";
+import { normalizeDocument, validateDocument } from "@/lib/shared/document";
+import { forecastDateBounds } from "@/lib/domain/forecast-date-range";
 
 export async function getClientById(id: string) {
   const client = await prisma.client.findUnique({

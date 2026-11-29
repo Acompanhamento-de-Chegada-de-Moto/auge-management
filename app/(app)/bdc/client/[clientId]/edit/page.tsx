@@ -4,10 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAuth } from "@/app/data/user/require-auth";
-import { Page, PageHeader } from "@/components/layout/Page";
+import { Page, PageHeader } from "@/components/layout/page";
 import { buttonVariants } from "@/components/ui/button";
 import { getClientById } from "@/lib/data/client";
-import { EditClientForm } from "./_components/EditClientForm";
+import { EditClientForm } from "./_components/edit-client-form";
 
 export const metadata: Metadata = {
   title: "Editar Cliente",

@@ -1,4 +1,4 @@
-import { ResourceNotFound } from "@/components/layout/ResourceNotFound";
+import { ResourceNotFound } from "@/components/layout/resource-not-found";
 
 export default function NotFound() {
   return (

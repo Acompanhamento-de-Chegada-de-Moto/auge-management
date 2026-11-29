@@ -2,7 +2,7 @@ import { FileQuestion } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getSetting } from "@/lib/data/settings";
-import { TrackingShell } from "../_components/TrackingShell";
+import { TrackingShell } from "../_components/tracking-shell";
 
 export const metadata: Metadata = { title: "Acompanhamento indisponível" };
 export default async function TrackingUnavailablePage() {

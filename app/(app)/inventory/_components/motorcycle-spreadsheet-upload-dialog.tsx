@@ -2,7 +2,7 @@
 
 import * as XLSX from "xlsx";
 import { importMotorcyclesAction } from "@/app/(app)/inventory/_actions/motorcycles";
-import { SpreadsheetImportDialog } from "@/components/SpreadsheetImportDialog";
+import { SpreadsheetImportDialog } from "@/components/spreadsheet-import-dialog";
 
 function normalizeText(value: string) {
   return value

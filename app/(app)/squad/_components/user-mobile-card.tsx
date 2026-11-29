@@ -3,7 +3,7 @@
 import { Pencil } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { initialsOf } from "@/lib/utils";
+import { initialsOf } from "@/lib/shared/utils";
 import { UserComponentProps } from "../types";
 import { UserRoleBadge } from "./user-role-badge";
 import { EditUserDialog } from "./edit-user-dialog";

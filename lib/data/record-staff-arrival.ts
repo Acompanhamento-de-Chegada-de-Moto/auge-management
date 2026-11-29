@@ -1,6 +1,6 @@
 import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
-import { forecastCutoff } from "@/lib/arrival";
+import { forecastCutoff } from "@/lib/domain/arrival";
 
 export async function recordStaffArrival(
   tx: Prisma.TransactionClient,

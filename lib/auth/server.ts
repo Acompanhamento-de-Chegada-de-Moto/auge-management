@@ -1,8 +1,8 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { admin } from "better-auth/plugins";
-import { getAuthBaseURL } from "./auth-base-url";
-import { prisma } from "./db";
+import { getAuthBaseURL } from "./base-url";
+import { prisma } from "../db/client";
 
 export const auth = betterAuth({
   baseURL: getAuthBaseURL(),

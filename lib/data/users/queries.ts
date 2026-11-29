@@ -1,6 +1,6 @@
 import "server-only";
 
-import { prisma } from "@/lib/db";
+import { prisma } from "@/lib/db/client";
 
 export async function getAdminUsers() {
   return prisma.user.findMany({

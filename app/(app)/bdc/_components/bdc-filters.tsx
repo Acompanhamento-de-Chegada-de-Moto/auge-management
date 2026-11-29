@@ -16,7 +16,7 @@ import {
 import {
   type ForecastDateRange,
   formatForecastDateRange,
-} from "@/lib/forecast-date-range";
+} from "@/lib/domain/forecast-date-range";
 
 interface BDCFiltersProps {
   filterOptions: {

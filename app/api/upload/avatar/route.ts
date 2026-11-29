@@ -5,7 +5,7 @@ import {
   assertSameOrigin,
   authorizeApiRequest,
 } from "@/lib/api/auth";
-import { uploadAvatar } from "@/lib/cloudinary";
+import { uploadAvatar } from "@/lib/integrations/cloudinary";
 
 export async function POST(req: Request) {
   const originError = assertSameOrigin(req);

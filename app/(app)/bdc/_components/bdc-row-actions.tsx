@@ -1,7 +1,7 @@
 import { PencilIcon } from "lucide-react";
 import Link from "next/link";
 import { deleteClientAction } from "@/app/(app)/bdc/_actions/clients";
-import { ConfirmDeleteDialog } from "@/components/ConfirmDeleteDialog";
+import { ConfirmDeleteDialog } from "@/components/confirm-delete-dialog";
 import { buttonVariants } from "@/components/ui/button";
 
 interface BDCRowActionsProps {
