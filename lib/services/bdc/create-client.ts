@@ -1,7 +1,7 @@
 import "server-only";
-import { mapArrivalStatus, mapRegistrationStatus } from "@/lib/bdc-status";
+import { mapArrivalStatus, mapRegistrationStatus } from "@/lib/domain/bdc-status";
 import { createBDCClient } from "@/lib/data/client";
-import { withDocumentAlias } from "@/lib/document";
+import { withDocumentAlias } from "@/lib/shared/document";
 import { captureMutationError } from "@/lib/server/capture-mutation-error";
 import {
   type MutationActor,
@@ -54,7 +54,7 @@ export async function createClient(
       `${actor.user.name} (${actor.user.id})`,
     );
 
-    revalidateMotorcyclePages(actor.transport);
+    revalidateMotorcyclePages();
     return mutationSuccess(
       { message: "Cliente cadastrado com sucesso." },
       { status: 201 },

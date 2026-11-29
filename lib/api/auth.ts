@@ -1,8 +1,8 @@
 import "server-only";
 
 import { createHash } from "node:crypto";
-import { auth } from "@/lib/auth";
-import { prisma } from "@/lib/db";
+import { auth } from "@/lib/auth/server";
+import { prisma } from "@/lib/db/client";
 
 type ApiSession = NonNullable<Awaited<ReturnType<typeof auth.api.getSession>>>;
 type ApiRole = ApiSession["user"]["role"];
@@ -147,22 +147,3 @@ export function assertSameOrigin(request: Request): Response | null {
   return null;
 }
 
-export async function readJsonBody(
-  request: Request,
-  maxBodyBytes = 64 * 1024,
-): Promise<unknown> {
-  const declaredLength = Number(request.headers.get("content-length"));
-
-  if (declaredLength > maxBodyBytes) {
-    throw new Error("PAYLOAD_TOO_LARGE");
-  }
-
-  const text = await request.text();
-  if (new TextEncoder().encode(text).byteLength > maxBodyBytes) {
-    throw new Error("PAYLOAD_TOO_LARGE");
-  }
-
-  return JSON.parse(text) as unknown;
-}
-
-export { normalizeDateFields } from "@/lib/server/normalize-date-fields";

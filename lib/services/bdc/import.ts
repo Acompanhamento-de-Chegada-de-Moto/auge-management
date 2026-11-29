@@ -1,7 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { importBDCSpreadsheet } from "@/lib/data/client";
-import { withDocumentAlias } from "@/lib/document";
+import { withDocumentAlias } from "@/lib/shared/document";
 import { captureMutationError } from "@/lib/server/capture-mutation-error";
 import {
   type MutationActor,
@@ -35,7 +35,7 @@ export async function importClients(
       );
 
     const counts = await importBDCSpreadsheet(parsed.data);
-    revalidateMotorcyclePages(actor.transport);
+    revalidateMotorcyclePages();
     const parts = [
       counts.created ? `${counts.created} moto(s) criada(s)` : "",
       counts.updated ? `${counts.updated} moto(s) atualizada(s)` : "",

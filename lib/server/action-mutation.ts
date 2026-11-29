@@ -3,8 +3,8 @@ import "server-only";
 import * as Sentry from "@sentry/nextjs";
 import { headers } from "next/headers";
 import { checkMutationRateLimit } from "@/lib/api/auth";
-import { auth } from "@/lib/auth";
-import type { ApiResponse } from "@/lib/types";
+import { auth } from "@/lib/auth/server";
+import type { ApiResponse } from "@/lib/shared/types";
 import type { MutationActor, MutationResult } from "./mutation-result";
 
 export async function runActionMutation(options: {
@@ -40,7 +40,6 @@ export async function runActionMutation(options: {
       };
     const result = await options.execute({
       user: session.user,
-      transport: "action",
     });
     return {
       status: result.statusCode < 400 ? "success" : "error",
@@ -52,7 +51,6 @@ export async function runActionMutation(options: {
     console.error("[server action]", error);
     Sentry.captureException(error, {
       tags: {
-        transport: "action",
         scope: options.scope,
         method: options.method,
       },

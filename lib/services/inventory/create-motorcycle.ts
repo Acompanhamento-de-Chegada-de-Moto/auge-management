@@ -37,7 +37,7 @@ export async function createInventoryMotorcycle(
       `${actor.user.name} (${actor.user.id})`,
     );
 
-    revalidateMotorcyclePages(actor.transport);
+    revalidateMotorcyclePages();
     return mutationSuccess(
       { message: "Motocicleta cadastrada com sucesso no estoque." },
       { status: 201 },

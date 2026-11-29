@@ -8,7 +8,7 @@ import { importClients } from "@/lib/services/bdc/import";
 export async function createClientAction(input: unknown) {
   return runActionMutation({
     input,
-    scope: "/api/v1/bdc/clients",
+    scope: "bdc.clients",
     method: "POST",
     execute: (actor) => createClient(input, actor),
   });
@@ -17,7 +17,7 @@ export async function createClientAction(input: unknown) {
 export async function updateClientAction(id: string, input: unknown) {
   return runActionMutation({
     input,
-    scope: "/api/v1/bdc/clients/:id",
+    scope: "bdc.client",
     method: "PUT",
     execute: (actor) => updateClient(input, actor, id),
   });
@@ -26,7 +26,7 @@ export async function updateClientAction(id: string, input: unknown) {
 export async function deleteClientAction(id: string) {
   return runActionMutation({
     input: id,
-    scope: "/api/v1/bdc/clients/:id",
+    scope: "bdc.client",
     method: "DELETE",
     execute: (actor) => removeClient(undefined, actor, id),
   });

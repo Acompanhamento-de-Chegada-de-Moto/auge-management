@@ -14,7 +14,6 @@ export function captureMutationError(
   Sentry.withScope((scope) => {
     scope.setTag("service", context.service);
     if (context.actor) {
-      scope.setTag("transport", context.actor.transport);
       scope.setUser({ id: context.actor.user.id });
     }
     if (context.extra) {

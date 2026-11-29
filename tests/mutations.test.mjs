@@ -36,19 +36,19 @@ test("cache Prisma reutiliza cliente atual e substitui cliente antigo após rege
       },
     },
   };
-  const first = loadServerModule("lib/db.ts", dependencies, globals).prisma;
+  const first = loadServerModule("lib/db/client.ts", dependencies, globals).prisma;
   assert.equal(creations, 1);
   assert.equal(disconnections, 1);
   assert.equal(shared.prisma, first);
-  const second = loadServerModule("lib/db.ts", dependencies, globals).prisma;
+  const second = loadServerModule("lib/db/client.ts", dependencies, globals).prisma;
   assert.equal(second, first);
   assert.equal(creations, 1);
 });
 
-const documents = loadServerModule("lib/document.ts", {
-  "./cpf": loadServerModule("lib/cpf.ts", {}),
+const documents = loadServerModule("lib/shared/document.ts", {
+  "./cpf": loadServerModule("lib/shared/cpf.ts", {}),
 });
-const forecastDates = loadServerModule("lib/forecast-date-range.ts", {});
+const forecastDates = loadServerModule("lib/domain/forecast-date-range.ts", {});
 
 test("período de previsão valida datas e inclui os dois dias sem deslocamento de fuso", () => {
   const bounds = forecastDates.forecastDateBounds({
@@ -136,7 +136,7 @@ test("máscaras aceitam digitação incremental e preservam letras de CNPJ e có
 
 test("cadastro aceita CNPJ e edição preserva TEMP sem autorizar novo cadastro com código temporário", () => {
   const schemas = loadServerModule("validators/customer-schema.ts", {
-    "@/lib/document": documents,
+    "@/lib/shared/document": documents,
   });
   const values = {
     chassis: "ABC",
@@ -166,17 +166,17 @@ test("cadastro aceita CNPJ e edição preserva TEMP sem autorizar novo cadastro 
 test("busca BDC encontra CPF com pontuação e preserva consultas por nome e chassi", async () => {
   let filter;
   let queryCalls = 0;
-  const document = loadServerModule("lib/document.ts", {
-    "./cpf": loadServerModule("lib/cpf.ts", {}),
+  const document = loadServerModule("lib/shared/document.ts", {
+    "./cpf": loadServerModule("lib/shared/cpf.ts", {}),
   });
   const queries = loadServerModule("lib/data/clients/client-queries.ts", {
-    "@/lib/forecast-date-range": forecastDates,
+    "@/lib/domain/forecast-date-range": forecastDates,
     "next/cache": {},
-    "@/lib/arrival": {},
-    "@/lib/document": document,
+    "@/lib/domain/arrival": {},
+    "@/lib/shared/document": document,
     "@/lib/data/arrival-status": {},
     "@/lib/data/listing-cache-tags": {},
-    "@/lib/db": {
+    "@/lib/db/client": {
       prisma: {
         client: {
           findMany: async ({ where }) => {
@@ -213,9 +213,9 @@ test("busca BDC encontra CPF com pontuação e preserva consultas por nome e cha
 });
 
 test("filtros BDC mantêm motos e contadores coerentes em clientes com chegadas mistas", async () => {
-  const arrival = loadServerModule("lib/arrival.ts", {});
+  const arrival = loadServerModule("lib/domain/arrival.ts", {});
   const arrivalWhere = loadServerModule("lib/data/arrival-status.ts", {
-    "@/lib/arrival": arrival,
+    "@/lib/domain/arrival": arrival,
   });
   const clients = [
     {
@@ -304,13 +304,13 @@ test("filtros BDC mantêm motos e contadores coerentes em clientes com chegadas 
     });
   }
   const queries = loadServerModule("lib/data/clients/client-queries.ts", {
-    "@/lib/forecast-date-range": forecastDates,
+    "@/lib/domain/forecast-date-range": forecastDates,
     "next/cache": { cacheLife() {}, cacheTag() {} },
-    "@/lib/arrival": arrival,
-    "@/lib/document": documents,
+    "@/lib/domain/arrival": arrival,
+    "@/lib/shared/document": documents,
     "@/lib/data/arrival-status": arrivalWhere,
     "@/lib/data/listing-cache-tags": { listingCacheTags: {} },
-    "@/lib/db": {
+    "@/lib/db/client": {
       prisma: {
         client: {
           count: async ({ where }) =>
@@ -378,11 +378,11 @@ test("filtros BDC mantêm motos e contadores coerentes em clientes com chegadas 
   const motorcycles = clients.flatMap((client) => client.motorcycles);
   const inventory = loadServerModule("lib/data/motorcycles/queries.ts", {
     "next/cache": { cacheLife() {}, cacheTag() {} },
-    "@/lib/forecast-date-range": forecastDates,
-    "@/lib/arrival": arrival,
+    "@/lib/domain/forecast-date-range": forecastDates,
+    "@/lib/domain/arrival": arrival,
     "@/lib/data/arrival-status": arrivalWhere,
     "@/lib/data/listing-cache-tags": { listingCacheTags: {} },
-    "@/lib/db": {
+    "@/lib/db/client": {
       prisma: {
         motorcycle: {
           count: async ({ where }) =>
@@ -454,8 +454,8 @@ test("importação preserva CNPJ alfanumérico, CPF e TEMP existentes; documento
     },
   };
   const dal = loadServerModule("lib/data/clients/bdc-spreadsheet-import.ts", {
-    "@/lib/document": documents,
-    "@/lib/db": { prisma: { $transaction: (callback) => callback(tx) } },
+    "@/lib/shared/document": documents,
+    "@/lib/db/client": { prisma: { $transaction: (callback) => callback(tx) } },
   });
   const row = {
     cliente: "Cliente",
@@ -495,8 +495,8 @@ test("edição impede TEMP diferente e documento duplicado sem alterar cliente o
     },
   };
   const dal = loadServerModule("lib/data/clients/bdc-mutations.ts", {
-    "@/lib/document": documents,
-    "@/lib/db": { prisma: { $transaction: (callback) => callback(tx) } },
+    "@/lib/shared/document": documents,
+    "@/lib/db/client": { prisma: { $transaction: (callback) => callback(tx) } },
     "@/lib/data/record-staff-arrival": {},
   });
   assert.ok(
@@ -530,10 +530,10 @@ test("BDC salva status e data na moto selecionada e em moto existente no cadastr
     },
   };
   const dal = loadServerModule("lib/data/clients/bdc-mutations.ts", {
-    "@/lib/document": loadServerModule("lib/document.ts", {
-      "./cpf": loadServerModule("lib/cpf.ts", {}),
+    "@/lib/shared/document": loadServerModule("lib/shared/document.ts", {
+      "./cpf": loadServerModule("lib/shared/cpf.ts", {}),
     }),
-    "@/lib/db": { prisma: { $transaction: (callback) => callback(tx) } },
+    "@/lib/db/client": { prisma: { $transaction: (callback) => callback(tx) } },
     "@/lib/data/record-staff-arrival": { recordStaffArrival: async () => {} },
   });
   const date = new Date("2026-10-14T12:00:00Z");
@@ -594,8 +594,8 @@ test("BDC vincula moto do estoque a cliente sem moto e inclui uma segunda moto",
       },
     };
     const dal = loadServerModule("lib/data/clients/bdc-mutations.ts", {
-      "@/lib/document": documents,
-      "@/lib/db": { prisma: { $transaction: (callback) => callback(tx) } },
+      "@/lib/shared/document": documents,
+      "@/lib/db/client": { prisma: { $transaction: (callback) => callback(tx) } },
       "@/lib/data/record-staff-arrival": { recordStaffArrival: async () => {} },
     });
     const input = {
@@ -641,26 +641,26 @@ test("BDC vincula moto do estoque a cliente sem moto e inclui uma segunda moto",
   }
 });
 
-test("BDC exige data de emplacamento e normaliza a data REST antes de salvar", async () => {
-  const document = loadServerModule("lib/document.ts", {
-    "./cpf": loadServerModule("lib/cpf.ts", {}),
+test("BDC exige data de emplacamento e normaliza datas antes de salvar", async () => {
+  const document = loadServerModule("lib/shared/document.ts", {
+    "./cpf": loadServerModule("lib/shared/cpf.ts", {}),
   });
   const { editCustomerSchema } = loadServerModule(
     "validators/customer-schema.ts",
     {
-      "@/lib/document": document,
+      "@/lib/shared/document": document,
     },
   );
-  const status = loadServerModule("lib/bdc-status.ts", {});
+  const status = loadServerModule("lib/domain/bdc-status.ts", {});
   let saved;
   const service = loadServerModule("lib/services/bdc/client.ts", {
     "@/lib/services/revalidate-motorcycle-pages": {
       revalidateMotorcyclePages() {},
     },
-    "@/lib/document": document,
+    "@/lib/shared/document": document,
     "next/cache": { revalidatePath() {} },
-    "@/lib/api/revalidate-listing-cache": { revalidateListingCache() {} },
-    "@/lib/bdc-status": status,
+    "@/lib/server/revalidate-listing-cache": { revalidateListingCache() {} },
+    "@/lib/domain/bdc-status": status,
     "@/lib/data/client": {
       updateBDCClient: async (input) => {
         saved = input;
@@ -678,7 +678,7 @@ test("BDC exige data de emplacamento e normaliza a data REST antes de salvar", a
     "@/validators/customer-schema": { editCustomerSchema },
   });
   const id = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
-  const actor = { user: { id: "user", name: "Admin" }, transport: "route" };
+  const actor = { user: { id: "user", name: "Admin" } };
   const values = {
     chassis: "ABC",
     document: "52998224725",
@@ -728,8 +728,8 @@ test("excluir cliente removido em outra sessão retorna 404 e atualiza as listag
   let count = 1;
   let invalidations = 0;
   const dal = loadServerModule("lib/data/clients/client-mutations.ts", {
-    "@/lib/document": documents,
-    "@/lib/db": { prisma: { client: { deleteMany: async () => ({ count }) } } },
+    "@/lib/shared/document": documents,
+    "@/lib/db/client": { prisma: { client: { deleteMany: async () => ({ count }) } } },
   });
   const service = loadServerModule("lib/services/bdc/client.ts", {
     "@/lib/services/revalidate-motorcycle-pages": {
@@ -737,9 +737,9 @@ test("excluir cliente removido em outra sessão retorna 404 e atualiza as listag
         invalidations++;
       },
     },
-    "@/lib/bdc-status": {},
+    "@/lib/domain/bdc-status": {},
     "@/lib/data/client": dal,
-    "@/lib/document": documents,
+    "@/lib/shared/document": documents,
     "@/lib/server/mutation-result": loadServerModule(
       "lib/server/mutation-result.ts",
       {},
@@ -748,7 +748,7 @@ test("excluir cliente removido em outra sessão retorna 404 e atualiza as listag
     "@/validators/customer-schema": {},
   });
   const id = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
-  const actor = { user: { id: "user" }, transport: "action" };
+  const actor = { user: { id: "user" } };
   assert.equal(
     (await service.removeClient(undefined, actor, id)).statusCode,
     200,
@@ -811,7 +811,7 @@ function actionHarness({
     "lib/server/action-mutation.ts",
     {
       "next/headers": { headers: async () => new Headers() },
-      "@/lib/auth": {
+      "@/lib/auth/server": {
         auth: {
           api: {
             getSession: async () =>
@@ -830,14 +830,14 @@ function actionHarness({
   return {
     run: (options) =>
       runActionMutation({
-        scope: "/api/v1/test",
+        scope: "test.action",
         method: "POST",
         execute: async (actor) => {
           executions++;
           return {
             statusCode: 200,
             message: actor.user.id,
-            data: actor.transport,
+            data: actor.user.id,
           };
         },
         ...options,
@@ -899,7 +899,7 @@ test("actions derive actor identity from the session and normalize domain failur
     roles: ["ADMIN"],
   });
   assert.equal(result.message, "actual-user");
-  assert.equal(result.data, "action");
+  assert.equal(result.data, "actual-user");
   const failed = await harness.run({
     execute: async () => ({ statusCode: 409, message: "duplicate" }),
   });
@@ -915,44 +915,6 @@ test("unexpected action errors return a safe message", async () => {
   });
   assert.equal(result.status, "error");
   assert.ok(!result.message.includes("secret"));
-});
-
-test("REST mutations stop on an origin violation", async () => {
-  let authorizations = 0;
-  const { runApiMutation } = loadServerModule("lib/server/api-mutation.ts", {
-    "@/lib/api/auth": {
-      assertSameOrigin: () => new Response(null, { status: 403 }),
-      authorizeApiRequest: async () => {
-        authorizations++;
-      },
-    },
-  });
-  const response = await runApiMutation(
-    new Request("http://localhost/api", { method: "POST" }),
-    {
-      execute: () => {
-        throw new Error("must not execute");
-      },
-    },
-  );
-  assert.equal(response.status, 403);
-  assert.equal(authorizations, 0);
-});
-
-test("REST preserves domain HTTP status and error shape", async () => {
-  const { runApiMutation } = loadServerModule("lib/server/api-mutation.ts", {
-    "@/lib/api/auth": {
-      assertSameOrigin: () => null,
-      authorizeApiRequest: async () => ({ session: { user: { id: "owner" } } }),
-      readJsonBody: async () => ({}),
-    },
-  });
-  const response = await runApiMutation(
-    new Request("http://localhost/api", { method: "POST" }),
-    { execute: async () => ({ statusCode: 409, message: "duplicate" }) },
-  );
-  assert.equal(response.status, 409);
-  assert.deepEqual(await response.json(), { error: "duplicate" });
 });
 
 test("only ticket owners and admins may reply", async () => {
@@ -1009,27 +971,22 @@ test("only ticket owners and admins may reply", async () => {
   assert.equal(messages, 2);
 });
 
-test("action cache invalidation uses updateTag; REST expires tags", () => {
+test("mutation cache invalidation uses updateTag", () => {
   const calls = [];
   const { revalidateListingCache } = loadServerModule(
-    "lib/api/revalidate-listing-cache.ts",
+    "lib/server/revalidate-listing-cache.ts",
     {
       "next/cache": {
-        updateTag: (tag) => calls.push(["action", tag]),
-        revalidateTag: (tag, profile) =>
-          calls.push(["route", tag, profile.expire]),
+        updateTag: (tag) => calls.push([tag]),
       },
       "@/lib/data/listing-cache-tags": {
         listingCacheTags: { inventory: "inventory", bdc: "bdc" },
       },
     },
   );
-  revalidateListingCache("action");
-  revalidateListingCache("route");
+  revalidateListingCache();
   assert.deepEqual(calls, [
-    ["action", "inventory"],
-    ["action", "bdc"],
-    ["route", "inventory", 0],
-    ["route", "bdc", 0],
+    ["inventory"],
+    ["bdc"],
   ]);
 });

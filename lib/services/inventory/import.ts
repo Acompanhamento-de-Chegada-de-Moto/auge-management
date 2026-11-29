@@ -34,7 +34,7 @@ export async function importInventory(
       );
 
     const counts = await importMotorcycleSpreadsheet(parsed.data);
-    revalidateMotorcyclePages(actor.transport);
+    revalidateMotorcyclePages();
     const parts = [
       counts.created ? `${counts.created} moto(s) criada(s)` : "",
       counts.updated ? `${counts.updated} moto(s) atualizada(s)` : "",

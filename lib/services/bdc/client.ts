@@ -1,8 +1,8 @@
 import "server-only";
 import { z } from "zod";
-import { mapArrivalStatus, mapRegistrationStatus } from "@/lib/bdc-status";
+import { mapArrivalStatus, mapRegistrationStatus } from "@/lib/domain/bdc-status";
 import { deleteClient, updateBDCClient } from "@/lib/data/client";
-import { withDocumentAlias } from "@/lib/document";
+import { withDocumentAlias } from "@/lib/shared/document";
 import { captureMutationError } from "@/lib/server/capture-mutation-error";
 import {
   type MutationActor,
@@ -90,7 +90,7 @@ export async function updateClient(
     );
 
     if (error) return mutationError(error, 409);
-    revalidateMotorcyclePages(actor.transport);
+    revalidateMotorcyclePages();
     return mutationSuccess({
       message: "Cadastro do cliente atualizado com sucesso.",
     });
@@ -116,13 +116,13 @@ export async function removeClient(
   try {
     const result = await deleteClient(clientId);
     if (!result.count) {
-      revalidateMotorcyclePages(actor.transport);
+      revalidateMotorcyclePages();
       return mutationError(
         "Cliente não encontrado. Ele pode ter sido excluído em outra sessão.",
         404,
       );
     }
-    revalidateMotorcyclePages(actor.transport);
+    revalidateMotorcyclePages();
     return mutationSuccess({
       message: "Cliente deletado com sucesso do sistema.",
     });

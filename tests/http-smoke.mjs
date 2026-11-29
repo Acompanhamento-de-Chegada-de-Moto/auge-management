@@ -22,29 +22,14 @@ for (const path of ["/bdc", "/inventory", "/squad", "/support"]) {
   console.log(`OK ${path}: login redirect`);
 }
 
-// Deliberately omit credentials: none of these probes can mutate application data.
+// Mutations now enter through Server Actions; their former HTTP routes are gone.
 for (const path of [
   "/api/v1/bdc/clients",
   "/api/v1/inventory/motorcycles",
   "/api/v1/admin/users",
   "/api/v1/support/tickets",
 ]) {
-  const response = await fetch(new URL(path, base), {
-    method: "POST",
-    headers: { Origin: base.origin, "Content-Type": "application/json" },
-    body: "{}",
-  });
-  assert.equal(response.status, 401, path);
-  console.log(`OK ${path}: anonymous mutation rejected`);
+  const response = await fetch(new URL(path, base), { method: "POST" });
+  assert.equal(response.status, 404, path);
+  console.log(`OK ${path}: no HTTP mutation endpoint`);
 }
-
-const crossOrigin = await fetch(new URL("/api/v1/bdc/clients", base), {
-  method: "POST",
-  headers: {
-    Origin: "https://untrusted.example",
-    "Content-Type": "application/json",
-  },
-  body: "{}",
-});
-assert.equal(crossOrigin.status, 403);
-console.log("OK cross-origin mutation rejected");

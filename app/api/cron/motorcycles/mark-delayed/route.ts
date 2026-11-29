@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import { revalidateArrivals } from "@/lib/check-in/revalidate";
+import { revalidateArrivalsFromCron } from "@/lib/check-in/revalidate";
 import { markOverdueMotorcycles } from "@/lib/data/check-in";
 
 export async function POST(request: Request) {
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
   )
     return Response.json({ error: "Acesso negado." }, { status: 401 });
   const result = await markOverdueMotorcycles();
-  revalidateArrivals("route");
+  revalidateArrivalsFromCron();
   return Response.json({
     updated: result.count,
     timeZone: "America/Sao_Paulo",

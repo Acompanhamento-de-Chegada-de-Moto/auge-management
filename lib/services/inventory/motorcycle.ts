@@ -46,7 +46,7 @@ export async function updateInventoryMotorcycle(
     );
     if (error) return mutationError(error, 409);
 
-    revalidateMotorcyclePages(actor.transport);
+    revalidateMotorcyclePages();
     return mutationSuccess({ message: "Motocicleta atualizada com sucesso." });
   } catch (error) {
     console.error(
@@ -73,11 +73,11 @@ export async function removeInventoryMotorcycle(
   try {
     const result = await deleteMotorcycle(motorcycleId);
     if (result.count === 0) {
-      revalidateMotorcyclePages(actor.transport);
+      revalidateMotorcyclePages();
       return mutationError("Motocicleta não encontrada.", 404);
     }
 
-    revalidateMotorcyclePages(actor.transport);
+    revalidateMotorcyclePages();
     return mutationSuccess({
       message: "Motocicleta deletada com sucesso do estoque.",
     });

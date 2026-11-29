@@ -2,7 +2,7 @@
 
 import { cookies, headers } from "next/headers";
 import { checkMutationRateLimit } from "@/lib/api/auth";
-import { withArrivalStatus } from "@/lib/arrival";
+import { withArrivalStatus } from "@/lib/domain/arrival";
 import { getCheckInAccess } from "@/lib/check-in/access";
 import {
   generateToken,
@@ -165,7 +165,7 @@ export async function confirmArrivalAction(input: unknown): Promise<Result> {
       message:
         "Não foi possível confirmar. Verifique o acesso e consulte novamente.",
     };
-  revalidateArrivals("action");
+  revalidateArrivals();
   return {
     ok: true,
     message: "Recebimento confirmado.",
