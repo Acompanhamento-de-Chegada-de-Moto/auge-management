@@ -53,9 +53,7 @@ function parseSpreadsheet(file: File): Promise<{
       try {
         const data = new Uint8Array(event.target?.result as ArrayBuffer);
         const workbook = XLSX.read(data, { type: "array" });
-        const targetSheetName = workbook.SheetNames.find(
-          (sheetName) => normalizeText(sheetName) === "PAGINA2",
-        );
+        const targetSheetName = workbook.SheetNames[0];
 
         if (!targetSheetName) {
           reject(new Error('A aba "Página2" não foi encontrada.'));
@@ -75,13 +73,15 @@ function parseSpreadsheet(file: File): Promise<{
         }
 
         const headerRow = json[0].map((cell) => normalizeText(String(cell)));
-        const dateIdx = headerRow.indexOf("DATA DE CHEGADA DA MOTO");
+        const dateIdx = headerRow.indexOf("DATA");
         const modelIdx = headerRow.indexOf("MODELO");
         const chassisIdx = headerRow.indexOf("CHASSI");
 
         if (dateIdx === -1 || modelIdx === -1 || chassisIdx === -1) {
           reject(
-            new Error("Cabeçalhos esperados não encontrados na aba Página2."),
+            new Error(
+              "Envie a planilha contendo as colunas DATA, MODELO e CHASSI.",
+            ),
           );
           return;
         }
@@ -125,8 +125,8 @@ function parseSpreadsheet(file: File): Promise<{
 export function MotorcycleSpreadsheetUploadDialog() {
   return (
     <SpreadsheetImportDialog
-      description="Envie a planilha usando a aba Página2 com as colunas: DATA DE CHEGADA, MODELO, CHASSI."
-      emptyRowsMessage="Verifique se a aba Página2 tem a coluna CHASSI preenchida."
+      description="Envie uma planilha contendo as colunas DATA, MODELO e CHASSI."
+      emptyRowsMessage="Verifique se a planilha possui a coluna CHASSI preenchida."
       parseFile={async (file) => (await parseSpreadsheet(file)).rows}
       importRows={(rows) => importMotorcyclesAction(rows)}
     />
