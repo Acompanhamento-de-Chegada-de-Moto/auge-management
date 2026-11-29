@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { prisma } from "../lib/db";
+import { prisma } from "../lib/db/client";
 
 async function main() {
   if (!process.argv.includes("--confirm-homologation")) {

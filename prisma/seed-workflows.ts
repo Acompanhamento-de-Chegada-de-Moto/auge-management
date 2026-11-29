@@ -3,9 +3,9 @@ import { randomBytes, randomInt, scryptSync } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
-import { businessDate } from "../lib/arrival";
-import { prisma } from "../lib/db";
-import { validateDocument } from "../lib/document";
+import { businessDate } from "../lib/domain/arrival";
+import { prisma } from "../lib/db/client";
+import { validateDocument } from "../lib/shared/document";
 
 // Reuse the QR engine already installed with the browser scanner.
 const browserRequire = createRequire(
